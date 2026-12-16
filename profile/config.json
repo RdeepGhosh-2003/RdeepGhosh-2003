@@ -1,0 +1,140 @@
+{
+  "username": "RdeepGhosh-2003",
+  "shortName": "RAJDEEP",
+  "fullName": "Rajdeep Ghosh",
+  "role": "Data Analyst | Python • SQL • Power BI • Excel",
+  "location": "Ghatshila, Jharkhand",
+  "palette": "ocean",
+  "pixelRes": 64,
+  "pixelMode": "color",
+  "terminal": {
+    "role": "Data Analyst & Automation Builder",
+    "currently": "Power BI, SQL & AI Agent Analytics",
+    "stack": ["Python", "SQL", "Power BI", "JavaScript"],
+    "location": "Ghatshila, Jharkhand, IN",
+    "fun_fact": "Turning raw data & workflows into auto-pilots"
+  },
+  "aboutLogs": [
+    {
+      "hash": "a94f21c",
+      "head": true,
+      "msg": "shipping analytics dashboards & autonomous workflow tools",
+      "date": "2026"
+    },
+    {
+      "hash": "7d3e10a",
+      "head": false,
+      "msg": "built Sales Profitability, Delivery Quality & AI Support BI",
+      "date": "Oct-Nov 2026"
+    },
+    {
+      "hash": "4b18c09",
+      "head": false,
+      "msg": "Data Analyst Intern @ Unified Mentor — attrition analysis",
+      "date": "Jul 2025"
+    },
+    {
+      "hash": "1a02f88",
+      "head": false,
+      "msg": "Azure AI Essentials, Deloitte Analytics & MySQL certified",
+      "date": "2024"
+    }
+  ],
+  "stack": [
+    { "name": "Python",     "slug": "python",     "tag": "Py", "color": "#3776AB" },
+    { "name": "NumPy",      "slug": "numpy",      "tag": "Np", "color": "#4DABCF" },
+    { "name": "Pandas",     "slug": "pandas",     "tag": "Pd", "color": "#818CF8" },
+    { "name": "Matplotlib", "slug": "matplotlib", "tag": "Mp", "color": "#38BDF8" },
+    { "name": "Jupyter",    "slug": "jupyter",    "tag": "Jp", "color": "#F37626" },
+    { "name": "MySQL",      "slug": "mysql",      "tag": "My", "color": "#4479A1" },
+    { "name": "SQL Server", "slug": "sqlserver",  "tag": "SQ", "color": "#CC2927" },
+    { "name": "Power BI",   "slug": "powerbi",    "tag": "BI", "color": "#F2C811" },
+    { "name": "Excel",      "slug": "excel",      "tag": "XL", "color": "#217346" },
+    { "name": "JavaScript", "slug": "javascript", "tag": "JS", "color": "#F7DF1E" },
+    { "name": "React",      "slug": "react",      "tag": "Re", "color": "#61DAFB" },
+    { "name": "FastAPI",    "slug": "fastapi",    "tag": "FA", "color": "#009688" },
+    { "name": "HTML5",      "slug": "html5",      "tag": "H5", "color": "#E34F26" },
+    { "name": "Git",        "slug": "git",        "tag": "Gt", "color": "#F05032" },
+    { "name": "Actions",    "slug": "githubactions", "tag": "CI", "color": "#2088FF" },
+    { "name": "Azure AI",   "slug": "microsoftazure", "tag": "Az", "color": "#0078D4" }
+  ],
+  "projects": [
+    {
+      "name": "Sales-Profitability-Discount-Effectiveness",
+      "displayName": "Sales Profitability Analytics",
+      "desc": "Evaluating discount impact, profit margins & regional revenue drivers.",
+      "lang": "Power BI",
+      "langColor": "#F2C811",
+      "tags": ["power-bi", "analytics", "kpi"],
+      "url": "https://github.com/RdeepGhosh-2003/Sales-Profitability-Discount-Effectiveness"
+    },
+    {
+      "name": "AI-Agents-Customer-Support-Analytics",
+      "displayName": "AI Support Agents Analytics",
+      "desc": "Tracking AI agent resolution rates, CSAT & ticket turnaround trends.",
+      "lang": "Analytics",
+      "langColor": "#38bdf8",
+      "tags": ["ai-agents", "bi", "reporting"],
+      "url": "https://github.com/RdeepGhosh-2003/AI-Agents-Customer-Support-Analytics"
+    },
+    {
+      "name": "Naukri-Auto-Applier",
+      "displayName": "Naukri Auto Applier",
+      "desc": "Autonomous job application assistant with recruiter detection & form filler.",
+      "lang": "JavaScript",
+      "langColor": "#F7DF1E",
+      "tags": ["automation", "js", "assistant"],
+      "url": "https://github.com/RdeepGhosh-2003/Naukri-Auto-Applier"
+    },
+    {
+      "name": "Indeed-Auto-Applier",
+      "displayName": "Indeed Auto Applier MV3",
+      "desc": "Manifest V3 extension with smart job filtering, QA learning & apply wizard.",
+      "lang": "JavaScript",
+      "langColor": "#F7DF1E",
+      "tags": ["mv3", "extension", "js"],
+      "url": "https://github.com/RdeepGhosh-2003/Indeed-Auto-Applier"
+    },
+    {
+      "name": "Youtube-Clipper",
+      "displayName": "YouTube Clipper",
+      "desc": "Full-stack YouTube video clipper and batch equal splitter with FastAPI + React.",
+      "lang": "FastAPI",
+      "langColor": "#009688",
+      "tags": ["fastapi", "react", "ffmpeg"],
+      "url": "https://github.com/RdeepGhosh-2003/Youtube-Clipper"
+    },
+    {
+      "name": "PIZZA-SALES-REPORT",
+      "displayName": "Pizza Sales SQL & BI Report",
+      "desc": "End-to-end transactional sales analysis using SQL queries and Power BI.",
+      "lang": "SQL",
+      "langColor": "#4479A1",
+      "tags": ["sql", "power-bi", "eda"],
+      "url": "https://github.com/RdeepGhosh-2003/PIZZA-SALES-REPORT"
+    }
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "sub": "@RdeepGhosh-2003",
+      "icon": "GH",
+      "slug": "github",
+      "url": "https://github.com/RdeepGhosh-2003"
+    },
+    {
+      "label": "LinkedIn",
+      "sub": "/in/rajdeepghosh2003",
+      "icon": "in",
+      "slug": "linkedin",
+      "url": "https://www.linkedin.com/in/rajdeepghosh2003/"
+    },
+    {
+      "label": "Email",
+      "sub": "grajdeep457@gmail.com",
+      "icon": "@",
+      "slug": "gmail",
+      "url": "mailto:grajdeep457@gmail.com"
+    }
+  ]
+}

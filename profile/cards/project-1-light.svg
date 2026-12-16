@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="416" height="166" viewBox="0 0 416 166" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    @keyframes dotPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+    .lang-dot { animation: dotPulse 2.4s ease-in-out 0.00s infinite; }
+  </style>
+  <g>
+    <rect width="416" height="166" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+    <text x="20" y="34" fill="#0284c7" font-size="14.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Sales Profitability Analytics</text>
+    <circle cx="329.6" cy="28" r="4.5" fill="#F2C811" class="lang-dot"/>
+    <text x="396" y="32" text-anchor="end" fill="#59636e" font-size="12" font-family="system-ui, -apple-system, sans-serif">Power BI</text>
+
+    <text x="20" y="68" fill="#59636e" font-size="13.5" font-family="system-ui, -apple-system, sans-serif">Evaluating discount impact, profit margins &amp;</text>
+    <text x="20" y="90" fill="#59636e" font-size="13.5" font-family="system-ui, -apple-system, sans-serif">regional revenue drivers.</text>
+
+    <rect x="20" y="124" width="82" height="24" rx="5" fill="#ebedf0" stroke="#d0d7de" stroke-width="1"/>
+      <text x="61" y="140" text-anchor="middle" fill="#1f2328" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">power-bi</text><rect x="110" y="124" width="90" height="24" rx="5" fill="#ebedf0" stroke="#d0d7de" stroke-width="1"/>
+      <text x="155" y="140" text-anchor="middle" fill="#1f2328" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">analytics</text><rect x="208" y="124" width="42" height="24" rx="5" fill="#ebedf0" stroke="#d0d7de" stroke-width="1"/>
+      <text x="229" y="140" text-anchor="middle" fill="#1f2328" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">kpi</text>
+  </g>
+</svg>

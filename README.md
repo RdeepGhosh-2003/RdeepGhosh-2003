@@ -1,25 +1,151 @@
-# 💫 About Me:
-Hi, I'm Rajdeep Ghosh—a passionate data analyst who enjoys turning raw numbers into clear, meaningful insights. I work with tools like **Power BI**, **SQL**, **Excel**, and **Python** to explore data, solve problems, and build interactive dashboards that tell a story.<br><br>I’m always learning and improving my skills in data visualization, cleaning, and reporting. Whether it's analyzing trip data, sales trends, or customer behavior, I love uncovering patterns that help people make better decisions.<br><br>**Data Analyst Intern** – Unified Mentor *(July 2025)*  <br>- Conducted attrition analysis for Green Destinations using Python.<br>- Identified retention insights and presented them in a structured report.<br><br>🧠 Certifications<br><br>- Microsoft Azure AI Essentials – Microsoft & LinkedIn  <br>- Career Essentials in Data Analysis – Microsoft & LinkedIn  <br>- Data Analytics Job Simulation – Deloitte  <br>- The Ultimate MySQL Bootcamp – Udemy  <br>- SQL (Basic) – HackerRank  
+<!-- Auto-rendered by profile/render.mjs — edit profile/config.json to customize -->
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/header-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./profile/cards/header-light.svg" />
+    <img width="100%" alt="Rajdeep Ghosh animated pixel header" src="./profile/cards/header-dark.svg" />
+  </picture>
+</p>
 
-## 🌐 Connect with me on:
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white)](https://linkedin.com/in/https://www.linkedin.com/in/rajdeepghosh2003/) [![email](https://img.shields.io/badge/Email-D14836?logo=gmail&logoColor=white)](mailto:grajdeep457@gmail.com) 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/about-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./profile/cards/about-light.svg" />
+    <img width="100%" alt="About git log graph" src="./profile/cards/about-dark.svg" />
+  </picture>
+</p>
 
-# 💻 Tech Stack:
-![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54) ![NumPy](https://img.shields.io/badge/numpy-%23013243.svg?style=for-the-badge&logo=numpy&logoColor=white) ![Pandas](https://img.shields.io/badge/pandas-%23150458.svg?style=for-the-badge&logo=pandas&logoColor=white)  ![Matplotlib](https://img.shields.io/badge/Matplotlib-%23ffffff.svg?style=for-the-badge&logo=Matplotlib&logoColor=black) ![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=Jupyter&logoColor=white) ![MySQL](https://img.shields.io/badge/mysql-4479A1.svg?style=for-the-badge&logo=mysql&logoColor=white) ![MicrosoftSQLServer](https://img.shields.io/badge/Microsoft%20SQL%20Server-CC2927?style=for-the-badge&logo=microsoft%20sql%20server&logoColor=white) ![Power Bi](https://img.shields.io/badge/power_bi-F2C811?style=for-the-badge&logo=powerbi&logoColor=black) ![Excel](https://img.shields.io/badge/Microsoft%20Excel-217346?style=for-the-badge&logo=microsoft-excel&logoColor=white)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stack-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./profile/cards/stack-light.svg" />
+    <img width="100%" alt="Tech stack tiles" src="./profile/cards/stack-dark.svg" />
+  </picture>
+</p>
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/terminal-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./profile/cards/terminal-light.svg" />
+    <img width="49%" alt="Terminal about me card" src="./profile/cards/terminal-dark.svg" />
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stats-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./profile/cards/stats-light.svg" />
+    <img width="49%" alt="Combined activity stats and block towers" src="./profile/cards/stats-dark.svg" />
+  </picture>
+</p>
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RdeepGhosh-2003/RdeepGhosh-2003/output/github-contribution-grid-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/RdeepGhosh-2003/RdeepGhosh-2003/output/github-contribution-grid-snake.svg" />
+    <img width="100%" alt="Animated GitHub contribution snake" src="https://raw.githubusercontent.com/RdeepGhosh-2003/RdeepGhosh-2003/output/github-contribution-grid-snake-dark.svg" />
+  </picture>
+</p>
 
-# 📊 GitHub Stats:
-![](https://nirzak-streak-stats.vercel.app/?user=RdeepGhosh-2003/&theme=dark&hide_border=true)<br/>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/streak-kpis-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./profile/cards/streak-kpis-light.svg" />
+    <img width="100%" alt="Contribution totals and streaks" src="./profile/cards/streak-kpis-dark.svg" />
+  </picture>
+</p>
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/projects-header-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./profile/cards/projects-header-light.svg" />
+    <img width="100%" alt="Pinned projects header" src="./profile/cards/projects-header-dark.svg" />
+  </picture>
+</p>
 
-## 📈 Productivity Stats:
-<table>
-  <tr>
-    <td><img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=RdeepGhosh-2003&theme=radical"  display=block width=100% height=auto  alt="1" ></td>
-   </tr>
-</table>  
-<br> 
+<p align="center">
+  <a href="https://github.com/RdeepGhosh-2003/Sales-Profitability-Discount-Effectiveness">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-1-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./profile/cards/project-1-light.svg" />
+      <img width="32%" alt="Sales Profitability Analytics" src="./profile/cards/project-1-dark.svg" />
+    </picture>
+  </a>
+  <a href="https://github.com/RdeepGhosh-2003/AI-Agents-Customer-Support-Analytics">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-2-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./profile/cards/project-2-light.svg" />
+      <img width="32%" alt="AI Support Agents Analytics" src="./profile/cards/project-2-dark.svg" />
+    </picture>
+  </a>
+  <a href="https://github.com/RdeepGhosh-2003/Naukri-Auto-Applier">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-3-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./profile/cards/project-3-light.svg" />
+      <img width="32%" alt="Naukri Auto Applier" src="./profile/cards/project-3-dark.svg" />
+    </picture>
+  </a>
+  <a href="https://github.com/RdeepGhosh-2003/Indeed-Auto-Applier">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-4-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./profile/cards/project-4-light.svg" />
+      <img width="32%" alt="Indeed Auto Applier MV3" src="./profile/cards/project-4-dark.svg" />
+    </picture>
+  </a>
+  <a href="https://github.com/RdeepGhosh-2003/Youtube-Clipper">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-5-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./profile/cards/project-5-light.svg" />
+      <img width="32%" alt="YouTube Clipper" src="./profile/cards/project-5-dark.svg" />
+    </picture>
+  </a>
+  <a href="https://github.com/RdeepGhosh-2003/PIZZA-SALES-REPORT">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-6-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./profile/cards/project-6-light.svg" />
+      <img width="32%" alt="Pizza Sales SQL &amp; BI Report" src="./profile/cards/project-6-dark.svg" />
+    </picture>
+  </a>
+</p>
 
-<!-- Proudly created with GPRM ( https://gprm.itsvg.in ) -->
+<p align="center">
+  <a href="https://github.com/RdeepGhosh-2003">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link-1-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./profile/cards/link-1-light.svg" />
+      <img width="32%" alt="GitHub" src="./profile/cards/link-1-dark.svg" />
+    </picture>
+  </a>
+  <a href="https://www.linkedin.com/in/rajdeepghosh2003/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link-2-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./profile/cards/link-2-light.svg" />
+      <img width="32%" alt="LinkedIn" src="./profile/cards/link-2-dark.svg" />
+    </picture>
+  </a>
+  <a href="mailto:grajdeep457@gmail.com">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link-3-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./profile/cards/link-3-light.svg" />
+      <img width="32%" alt="Email" src="./profile/cards/link-3-dark.svg" />
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/activity-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./profile/cards/activity-light.svg" />
+    <img width="100%" alt="Monthly commit activity animated column graph" src="./profile/cards/activity-dark.svg" />
+  </picture>
+</p>
+
+<details>
+  <summary>Certifications &amp; Experience</summary>
+
+- **Data Analyst Intern** — Unified Mentor *(July 2025)*: Conducted attrition analysis for Green Destinations using Python and delivered structured retention insights.
+- **Microsoft Azure AI Essentials** — Microsoft &amp; LinkedIn
+- **Career Essentials in Data Analysis** — Microsoft &amp; LinkedIn
+- **Data Analytics Job Simulation** — Deloitte
+- **The Ultimate MySQL Bootcamp** — Udemy
+- **SQL (Basic)** — HackerRank
+
+</details>
