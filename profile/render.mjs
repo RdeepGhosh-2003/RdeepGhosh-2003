@@ -9,32 +9,113 @@ const DATA_PATH = path.join(ROOT, "profile", "data", "github.json");
 const AVATAR_PATH = path.join(ROOT, "profile", "avatar.jpg");
 const CARDS_DIR = path.join(ROOT, "profile", "cards");
 
+const DARK_GREENS = ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"];
+const LIGHT_GREENS = ["#ebedf0", "#9be9a8", "#40c463", "#30a14e", "#216e39"];
+
 const PALETTES = {
   ocean: {
     dark: {
-      card: "#0d1117",
-      panel: "#161b22",
-      border: "#30363d",
-      text: "#e6edf3",
-      muted: "#8b949e",
-      accent: "#38bdf8",
-      accentAlt: "#0284c7",
+      card: "#0d1117", panel: "#161b22", border: "#30363d", text: "#e6edf3", muted: "#8b949e",
+      accent: "#38bdf8", accentAlt: "#0284c7",
       shades: ["#161b22", "#0c2d48", "#0e4a7b", "#0284c7", "#38bdf8", "#7dd3fc", "#e0f2fe"],
-      greens: ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"]
+      greens: DARK_GREENS
     },
     light: {
-      card: "#ffffff",
-      panel: "#f6f8fa",
-      border: "#d0d7de",
-      text: "#1f2328",
-      muted: "#59636e",
-      accent: "#0284c7",
-      accentAlt: "#38bdf8",
+      card: "#ffffff", panel: "#f6f8fa", border: "#d0d7de", text: "#1f2328", muted: "#59636e",
+      accent: "#0284c7", accentAlt: "#38bdf8",
       shades: ["#ebedf0", "#e0f2fe", "#bae6fd", "#38bdf8", "#0284c7", "#0369a1", "#0c4a6e"],
-      greens: ["#ebedf0", "#9be9a8", "#40c463", "#30a14e", "#216e39"]
+      greens: LIGHT_GREENS
+    }
+  },
+  crimson: {
+    dark: {
+      card: "#140A0B", panel: "#1B0D0F", border: "#2E1A1C", text: "#FBF3EC", muted: "#A98F8B",
+      accent: "#FF5A5E", accentAlt: "#E1141A",
+      shades: ["#24100F", "#470C10", "#6B0F15", "#9A1218", "#C8141A", "#E1141A", "#FF5A5E"],
+      greens: DARK_GREENS
+    },
+    light: {
+      card: "#FBF3EC", panel: "#F6EAE2", border: "#EAD3CC", text: "#1E0B0C", muted: "#7A5E5A",
+      accent: "#E1141A", accentAlt: "#FF5A5E",
+      shades: ["#F1E2DD", "#F7D3CE", "#F5B5AD", "#F08A80", "#E1141A", "#B50F15", "#9A0B10"],
+      greens: LIGHT_GREENS
+    }
+  },
+  emerald: {
+    dark: {
+      card: "#0d1117", panel: "#131c18", border: "#21332a", text: "#e6edf3", muted: "#8b949e",
+      accent: "#34d399", accentAlt: "#10b981",
+      shades: ["#161b22", "#063b24", "#0a5735", "#0e7a48", "#16a34a", "#34d399", "#a7f3d0"],
+      greens: DARK_GREENS
+    },
+    light: {
+      card: "#ffffff", panel: "#f6f8fa", border: "#d0d7de", text: "#1f2328", muted: "#59636e",
+      accent: "#059669", accentAlt: "#10b981",
+      shades: ["#ebedf0", "#d1fae5", "#a7f3d0", "#34d399", "#10b981", "#059669", "#065f46"],
+      greens: LIGHT_GREENS
+    }
+  },
+  violet: {
+    dark: {
+      card: "#0f0d1a", panel: "#161326", border: "#2c2545", text: "#ede9fe", muted: "#a79ec4",
+      accent: "#c084fc", accentAlt: "#8b5cf6",
+      shades: ["#181529", "#2e1065", "#4c1d95", "#6d28d9", "#8b5cf6", "#c084fc", "#ede9fe"],
+      greens: DARK_GREENS
+    },
+    light: {
+      card: "#faf8ff", panel: "#f3efff", border: "#ddd6fe", text: "#1e1b4b", muted: "#6d658c",
+      accent: "#7c3aed", accentAlt: "#8b5cf6",
+      shades: ["#ede9fe", "#ddd6fe", "#c4b5fd", "#a78bfa", "#7c3aed", "#5b21b6", "#3b0764"],
+      greens: LIGHT_GREENS
+    }
+  },
+  amber: {
+    dark: {
+      card: "#12100c", panel: "#1b1711", border: "#332a1d", text: "#fef3c7", muted: "#b5a48b",
+      accent: "#fbbf24", accentAlt: "#d97706",
+      shades: ["#1f1a12", "#451a03", "#78350f", "#b45309", "#d97706", "#f59e0b", "#fde68a"],
+      greens: DARK_GREENS
+    },
+    light: {
+      card: "#fffdf7", panel: "#fef7e6", border: "#fde68a", text: "#451a03", muted: "#785a3a",
+      accent: "#d97706", accentAlt: "#f59e0b",
+      shades: ["#fef3c7", "#fde68a", "#fcd34d", "#fbbf24", "#f59e0b", "#d97706", "#92400e"],
+      greens: LIGHT_GREENS
     }
   }
 };
+
+function mixHex(hexA, hexB, t) {
+  const parse = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+  const [r1, g1, b1] = parse(hexA);
+  const [r2, g2, b2] = parse(hexB);
+  const toHex = (n) => Math.max(0, Math.min(255, Math.round(n))).toString(16).padStart(2, "0");
+  return `#${toHex(r1 + (r2 - r1) * t)}${toHex(g1 + (g2 - g1) * t)}${toHex(b1 + (b2 - b1) * t)}`;
+}
+
+function buildPaletteFromHex(hex) {
+  const accent = hex.trim();
+  const darkShades = ["#161b22", mixHex("#0d1117", accent, 0.25), mixHex("#0d1117", accent, 0.45), mixHex("#0d1117", accent, 0.72), accent, mixHex(accent, "#ffffff", 0.35), mixHex(accent, "#ffffff", 0.7)];
+  const lightShades = ["#ebedf0", mixHex("#ffffff", accent, 0.18), mixHex("#ffffff", accent, 0.38), mixHex("#ffffff", accent, 0.65), accent, mixHex(accent, "#000000", 0.22), mixHex(accent, "#000000", 0.45)];
+  return {
+    dark: {
+      card: "#0d1117", panel: "#161b22", border: "#30363d", text: "#e6edf3", muted: "#8b949e",
+      accent, accentAlt: mixHex(accent, "#000000", 0.25), shades: darkShades, greens: DARK_GREENS
+    },
+    light: {
+      card: "#ffffff", panel: "#f6f8fa", border: "#d0d7de", text: "#1f2328", muted: "#59636e",
+      accent: mixHex(accent, "#000000", 0.15), accentAlt: accent, shades: lightShades, greens: LIGHT_GREENS
+    }
+  };
+}
+
+function getTheme(config, themeName) {
+  if (typeof config.customAccent === "string" && /^#[0-9a-fA-F]{6}$/.test(config.customAccent.trim())) {
+    return buildPaletteFromHex(config.customAccent)[themeName];
+  }
+  const preset = PALETTES[config.palette] || PALETTES.ocean;
+  return preset[themeName];
+}
 
 const FONT_5X7 = {
   A: ["01110", "10001", "10001", "11111", "10001", "10001", "10001"],
@@ -127,7 +208,7 @@ async function loadAvatarPixels(size) {
 }
 
 function renderHeaderSVG(config, avatarPixels, themeName) {
-  const th = PALETTES[config.palette || "ocean"][themeName];
+  const th = getTheme(config, themeName);
   const N = config.pixelRes || 64;
   const box = 328;
   const pxStartX = 38;
@@ -263,7 +344,7 @@ function renderHeaderSVG(config, avatarPixels, themeName) {
 }
 
 function renderAboutSVG(config, themeName) {
-  const th = PALETTES[config.palette || "ocean"][themeName];
+  const th = getTheme(config, themeName);
   const logs = config.aboutLogs || [];
   const rowStep = 48;
   const height = 84 + logs.length * rowStep;
@@ -314,7 +395,7 @@ function renderAboutSVG(config, themeName) {
 }
 
 function renderStackSVG(config, themeName) {
-  const th = PALETTES[config.palette || "ocean"][themeName];
+  const th = getTheme(config, themeName);
   const items = config.stack || [];
   const cols = 8;
   const tileW = 142;
@@ -410,7 +491,7 @@ function logBlocks(val, maxBlocks = 6) {
 }
 
 function renderCombinedStatsSVG(config, data, themeName) {
-  const th = PALETTES[config.palette || "ocean"][themeName];
+  const th = getTheme(config, themeName);
 
   const towerItems = [
     { label: "Contrib", value: data.totalContributions.toLocaleString("en-US"), blocks: logBlocks(data.totalContributions, 6) },
@@ -506,7 +587,7 @@ function renderCombinedStatsSVG(config, data, themeName) {
 }
 
 function renderSnakeSVG(config, data, themeName) {
-  const th = PALETTES[config.palette || "ocean"][themeName];
+  const th = getTheme(config, themeName);
   const COLS = 36;
   const ROWS = 7;
   const CELL = 24;
@@ -616,7 +697,7 @@ function renderSnakeSVG(config, data, themeName) {
 }
 
 function renderStreakKPIsSVG(config, data, themeName) {
-  const th = PALETTES[config.palette || "ocean"][themeName];
+  const th = getTheme(config, themeName);
   const cards = [
     { label: "Total Contributions", value: data.totalContributions.toLocaleString("en-US"), color: th.accent },
     { label: "Current Streak",      value: `${data.currentStreak} days`,                  color: th.text },
@@ -639,7 +720,7 @@ function renderStreakKPIsSVG(config, data, themeName) {
 }
 
 function renderLinkCardSVG(config, lnk, themeName) {
-  const th = PALETTES[config.palette || "ocean"][themeName];
+  const th = getTheme(config, themeName);
   const iconData = getIconPath(lnk.slug);
   const iconNode = iconData
     ? `<g transform="translate(27, 34) scale(1.15)"><path d="${iconData.d}" fill="${th.text}"/></g>`
@@ -656,7 +737,7 @@ function renderLinkCardSVG(config, lnk, themeName) {
 }
 
 function renderActivityColumnGraphSVG(config, data, themeName) {
-  const th = PALETTES[config.palette || "ocean"][themeName];
+  const th = getTheme(config, themeName);
   const monthly = (data.monthly && data.monthly.length === 12)
     ? data.monthly
     : [

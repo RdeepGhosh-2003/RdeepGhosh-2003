@@ -5,6 +5,8 @@
   "role": "Data Analyst | Python • SQL • Power BI • Excel",
   "location": "Ghatshila, Jharkhand",
   "palette": "ocean",
+  "customAccent": "",
+  "paletteOptions": ["ocean", "crimson", "emerald", "violet", "amber"],
   "pixelRes": 64,
   "pixelMode": "color",
   "terminal": {
