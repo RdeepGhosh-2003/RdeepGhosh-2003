@@ -74,8 +74,8 @@
       <text x="1088" y="252" text-anchor="middle" fill="#8b949e" font-size="17.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Nov</text>
     </g>
   <g>
-      <text x="1188" y="181" text-anchor="middle" fill="#e6edf3" font-size="17" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">50</text>
-      <rect x="1164" y="210" width="48" height="12" rx="3" fill="#0e4a7b" class="col-glow" style="animation-delay:0.00s"/><rect x="1164" y="194" width="48" height="12" rx="3" fill="#e0f2fe" class="col-glow" style="animation-delay:0.14s"/>
+      <text x="1188" y="165" text-anchor="middle" fill="#e6edf3" font-size="17" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">52</text>
+      <rect x="1164" y="210" width="48" height="12" rx="3" fill="#0e4a7b" class="col-glow" style="animation-delay:0.00s"/><rect x="1164" y="194" width="48" height="12" rx="3" fill="#38bdf8" class="col-glow" style="animation-delay:0.14s"/><rect x="1164" y="178" width="48" height="12" rx="3" fill="#e0f2fe" class="col-glow" style="animation-delay:0.28s"/>
       <text x="1188" y="252" text-anchor="middle" fill="#8b949e" font-size="17.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Dec</text>
     </g>
 </svg>
