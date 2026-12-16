@@ -723,16 +723,118 @@ function renderLinkCardSVG(config, lnk, themeName) {
   const th = getTheme(config, themeName);
   const iconData = getIconPath(lnk.slug);
   const iconNode = iconData
-    ? `<g transform="translate(27, 34) scale(1.15)"><path d="${iconData.d}" fill="${th.text}"/></g>`
-    : `<text x="42" y="54" text-anchor="middle" fill="${th.text}" font-size="18" font-weight="700" font-family="ui-monospace, monospace">${esc(lnk.icon)}</text>`;
+    ? `<g transform="translate(24, 34) scale(1.1)"><path d="${iconData.d}" fill="${th.text}"/></g>`
+    : `<text x="38" y="54" text-anchor="middle" fill="${th.text}" font-size="17" font-weight="700" font-family="ui-monospace, monospace">${esc(lnk.icon)}</text>`;
 
   return `<?xml version="1.0" encoding="UTF-8"?>
-<svg width="416" height="96" viewBox="0 0 416 96" xmlns="http://www.w3.org/2000/svg">
-  <rect width="416" height="96" rx="14" fill="${th.card}" stroke="${th.border}" stroke-width="1.5"/>
-  <rect x="18" y="22" width="52" height="52" rx="11" fill="${th.shades[2]}"/>
+<svg width="312" height="96" viewBox="0 0 312 96" xmlns="http://www.w3.org/2000/svg">
+  <rect width="312" height="96" rx="14" fill="${th.card}" stroke="${th.border}" stroke-width="1.5"/>
+  <rect x="14" y="24" width="48" height="48" rx="10" fill="${th.shades[2]}"/>
   ${iconNode}
-  <text x="84" y="45" fill="${th.text}" font-size="20" font-weight="700" font-family="system-ui, -apple-system, sans-serif">${esc(lnk.label)}</text>
-  <text x="84" y="69" fill="${th.muted}" font-size="16" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">${esc(lnk.sub)}</text>
+  <text x="74" y="45" fill="${th.text}" font-size="19" font-weight="700" font-family="system-ui, -apple-system, sans-serif">${esc(lnk.label)}</text>
+  <text x="74" y="68" fill="${th.muted}" font-size="14" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">${esc(truncateText(lnk.sub, 22))}</text>
+</svg>`;
+}
+
+function renderPipelineSVG(config, themeName) {
+  const th = getTheme(config, themeName);
+  const stages = config.pipeline || [
+    { step: "01", title: "Extract",   tools: "Python • SQL • APIs" },
+    { step: "02", title: "Transform", "tools": "Pandas • NumPy • DAX" },
+    { step: "03", title: "Visualize", "tools": "Power BI • Matplotlib" },
+    { step: "04", title: "Automate",  "tools": "JavaScript • Actions" }
+  ];
+  const cardW = 274;
+  const gap = 42;
+  const startX = 28;
+
+  const nodesXml = stages.map((st, idx) => {
+    const x = startX + idx * (cardW + gap);
+    const delay = (idx * 0.45).toFixed(2);
+    const connector = idx < stages.length - 1
+      ? `<line x1="${x + cardW + 4}" y1="98" x2="${x + cardW + gap - 4}" y2="98" stroke="${th.border}" stroke-width="2.5" stroke-dasharray="5 5"/>
+         <circle cx="${x + cardW + 6}" cy="98" r="5" fill="${th.accent}">
+           <animate attributeName="cx" values="${x + cardW + 6};${x + cardW + gap - 6}" dur="1.5s" begin="${(idx * 0.35).toFixed(2)}s" repeatCount="indefinite"/>
+           <animate attributeName="opacity" values="0.35;1;0.35" dur="1.5s" begin="${(idx * 0.35).toFixed(2)}s" repeatCount="indefinite"/>
+         </circle>`
+      : "";
+
+    return `<g>
+      <rect x="${x}" y="58" width="${cardW}" height="80" rx="12" fill="${th.shades[0]}" stroke="${th.border}" stroke-width="1.2"/>
+      <rect x="${x + 14}" y="72" width="36" height="24" rx="6" fill="${th.shades[2]}"/>
+      <text x="${x + 32}" y="89" text-anchor="middle" fill="${th.accent}" font-size="14" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">${esc(st.step)}</text>
+      <text x="${x + 60}" y="90" fill="${th.text}" font-size="19" font-weight="700" font-family="system-ui, -apple-system, sans-serif">${esc(st.title)}</text>
+      <circle cx="${x + cardW - 20}" cy="84" r="4.5" fill="${th.accent}">
+        <animate attributeName="opacity" values="0.3;1;0.3" dur="1.8s" begin="${delay}s" repeatCount="indefinite"/>
+      </circle>
+      <text x="${x + 16}" y="121" fill="${th.muted}" font-size="15.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">${esc(st.tools)}</text>
+      ${connector}
+    </g>`;
+  }).join("\n  ");
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1280" height="160" viewBox="0 0 1280 160" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1280" height="160" rx="14" fill="${th.card}" stroke="${th.border}" stroke-width="1.5"/>
+  <text x="28" y="36" fill="${th.text}" font-size="18.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">workflow</text>
+  <text x="132" y="36" fill="${th.muted}" font-size="18.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">data → insights → automation</text>
+  <text x="1252" y="36" text-anchor="end" fill="${th.accent}" font-size="15.5" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">4-Stage Pipeline</text>
+  ${nodesXml}
+</svg>`;
+}
+
+function renderCredentialsSVG(config, themeName) {
+  const th = getTheme(config, themeName);
+  const exp = config.experience || {
+    role: "Data Analyst Intern",
+    company: "Unified Mentor",
+    period: "July 2025",
+    highlights: [
+      "Conducted attrition analysis for Green Destinations using Python",
+      "Identified retention drivers & delivered structured BI insights"
+    ]
+  };
+  const certs = config.certifications || [];
+
+  const certRowsXml = certs.slice(0, 5).map((c, idx) => {
+    const y = 62 + idx * 42;
+    const delay = (idx * 0.32).toFixed(2);
+    return `<g>
+      <rect x="596" y="${y}" width="656" height="36" rx="8" fill="${th.shades[0]}" stroke="${th.border}" stroke-width="1"/>
+      <circle cx="616" cy="${y + 18}" r="4.5" fill="#22c55e">
+        <animate attributeName="opacity" values="0.45;1;0.45" dur="2.2s" begin="${delay}s" repeatCount="indefinite"/>
+      </circle>
+      <text x="632" y="${y + 23}" fill="${th.text}" font-size="16" font-weight="600" font-family="system-ui, -apple-system, sans-serif">${esc(truncateText(c.title, 38))}</text>
+      <text x="1236" y="${y + 23}" text-anchor="end" fill="${th.muted}" font-size="14.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">${esc(c.issuer)}</text>
+    </g>`;
+  }).join("\n  ");
+
+  const bullet1 = truncateText(exp.highlights[0] || "", 66);
+  const bullet2 = truncateText(exp.highlights[1] || "", 66);
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1280" height="292" viewBox="0 0 1280 292" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1280" height="292" rx="14" fill="${th.card}" stroke="${th.border}" stroke-width="1.5"/>
+
+  <text x="28" y="38" fill="${th.text}" font-size="18.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">credentials</text>
+  <text x="164" y="38" fill="${th.muted}" font-size="18.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">experience &amp; verified certifications</text>
+  <text x="1252" y="38" text-anchor="end" fill="${th.muted}" font-size="15.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">${certs.length} certs</text>
+
+  <!-- Left: Experience Highlight -->
+  <rect x="28" y="62" width="548" height="206" rx="12" fill="${th.shades[0]}" stroke="${th.border}" stroke-width="1.2"/>
+  <rect x="48" y="80" width="124" height="26" rx="6" fill="${th.shades[2]}"/>
+  <text x="110" y="98" text-anchor="middle" fill="${th.accent}" font-size="13.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">EXPERIENCE</text>
+  <text x="556" y="98" text-anchor="end" fill="${th.muted}" font-size="15" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">${esc(exp.period)}</text>
+
+  <text x="48" y="138" fill="${th.accent}" font-size="22" font-weight="700" font-family="system-ui, -apple-system, sans-serif">${esc(exp.role)}</text>
+  <text x="48" y="166" fill="${th.text}" font-size="17" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">@ ${esc(exp.company)}</text>
+
+  <rect x="48" y="192" width="8" height="8" rx="2" fill="${th.accent}"/>
+  <text x="66" y="201" fill="${th.muted}" font-size="15" font-family="system-ui, -apple-system, sans-serif">${esc(bullet1)}</text>
+  <rect x="48" y="226" width="8" height="8" rx="2" fill="${th.accent}"/>
+  <text x="66" y="235" fill="${th.muted}" font-size="15" font-family="system-ui, -apple-system, sans-serif">${esc(bullet2)}</text>
+
+  <!-- Right: 5 Certifications -->
+  ${certRowsXml}
 </svg>`;
 }
 
@@ -931,10 +1033,11 @@ function renderWeekdayActivitySVG(config, data, themeName) {
 
 function buildReadme(config, data) {
   // No whitespace between <a> tags so GitHub doesn't render blue underline dots between cards
+  const linkWidth = config.links.length >= 4 ? "24%" : "32%";
   const socialLinks = config.links.map((l, idx) => {
     const n = idx + 1;
-    return `<a href="${l.url}"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link-${n}-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./profile/cards/link-${n}-light.svg" /><img width="32%" alt="${esc(l.label)}" src="./profile/cards/link-${n}-dark.svg" /></picture></a>`;
-  }).join(" &#160; ");
+    return `<a href="${l.url}"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link-${n}-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./profile/cards/link-${n}-light.svg" /><img width="${linkWidth}" alt="${esc(l.label)}" src="./profile/cards/link-${n}-dark.svg" /></picture></a>`;
+  }).join(" &#160;");
 
   const shippedUrl = (data && data.latestShipped && data.latestShipped.url)
     ? data.latestShipped.url
@@ -963,6 +1066,14 @@ function buildReadme(config, data) {
     <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stack-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./profile/cards/stack-light.svg" />
     <img width="100%" alt="Tech stack tiles" src="./profile/cards/stack-dark.svg" />
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/pipeline-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./profile/cards/pipeline-light.svg" />
+    <img width="100%" alt="Data analytics and automation pipeline" src="./profile/cards/pipeline-dark.svg" />
   </picture>
 </p>
 
@@ -1013,19 +1124,15 @@ function buildReadme(config, data) {
 
 <p align="center"><a href="${shippedUrl}"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/latest-shipped-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./profile/cards/latest-shipped-light.svg" /><img width="100%" alt="Latest shipped repository" src="./profile/cards/latest-shipped-dark.svg" /></picture></a></p>
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/credentials-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./profile/cards/credentials-light.svg" />
+    <img width="100%" alt="Experience and verified certifications" src="./profile/cards/credentials-dark.svg" />
+  </picture>
+</p>
+
 <p align="center">${socialLinks}</p>
-
-<details>
-  <summary>Certifications &amp; Experience</summary>
-
-- **Data Analyst Intern** — Unified Mentor *(July 2025)*: Conducted attrition analysis for Green Destinations using Python and delivered structured retention insights.
-- **Microsoft Azure AI Essentials** — Microsoft &amp; LinkedIn
-- **Career Essentials in Data Analysis** — Microsoft &amp; LinkedIn
-- **Data Analytics Job Simulation** — Deloitte
-- **The Ultimate MySQL Bootcamp** — Udemy
-- **SQL (Basic)** — HackerRank
-
-</details>
 `;
 }
 
@@ -1078,6 +1185,8 @@ async function main() {
     await fs.writeFile(path.join(CARDS_DIR, `activity-${theme}.svg`), renderActivityColumnGraphSVG(config, data, theme));
     await fs.writeFile(path.join(CARDS_DIR, `weekday-${theme}.svg`), renderWeekdayActivitySVG(config, data, theme));
     await fs.writeFile(path.join(CARDS_DIR, `latest-shipped-${theme}.svg`), renderLatestShippedSVG(config, data, theme));
+    await fs.writeFile(path.join(CARDS_DIR, `pipeline-${theme}.svg`), renderPipelineSVG(config, theme));
+    await fs.writeFile(path.join(CARDS_DIR, `credentials-${theme}.svg`), renderCredentialsSVG(config, theme));
 
     for (let i = 0; i < config.links.length; i++) {
       await fs.writeFile(

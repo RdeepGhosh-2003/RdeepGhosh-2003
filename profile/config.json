@@ -132,11 +132,40 @@
       "url": "https://www.linkedin.com/in/rajdeepghosh2003/"
     },
     {
+      "label": "HackerRank",
+      "sub": "@grajdeep457",
+      "icon": "HR",
+      "slug": "hackerrank",
+      "url": "https://www.hackerrank.com/profile/grajdeep457"
+    },
+    {
       "label": "Email",
       "sub": "grajdeep457@gmail.com",
       "icon": "@",
       "slug": "gmail",
       "url": "mailto:grajdeep457@gmail.com"
     }
+  ],
+  "pipeline": [
+    { "step": "01", "title": "Extract",   "tools": "Python • SQL • APIs" },
+    { "step": "02", "title": "Transform", "tools": "Pandas • NumPy • DAX" },
+    { "step": "03", "title": "Visualize", "tools": "Power BI • Matplotlib" },
+    { "step": "04", "title": "Automate",  "tools": "JavaScript • Actions" }
+  ],
+  "experience": {
+    "role": "Data Analyst Intern",
+    "company": "Unified Mentor",
+    "period": "July 2025",
+    "highlights": [
+      "Conducted attrition analysis for Green Destinations using Python",
+      "Identified retention drivers & delivered structured BI insights"
+    ]
+  },
+  "certifications": [
+    { "title": "Microsoft Azure AI Essentials",          "issuer": "Microsoft & LinkedIn" },
+    { "title": "Career Essentials in Data Analysis",     "issuer": "Microsoft & LinkedIn" },
+    { "title": "Data Analytics Job Simulation",          "issuer": "Deloitte" },
+    { "title": "The Ultimate MySQL Bootcamp",            "issuer": "Udemy" },
+    { "title": "SQL (Basic) Verified",                   "issuer": "HackerRank" }
   ]
 }
