@@ -62,28 +62,16 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/RdeepGhosh-2003">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link-1-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./profile/cards/link-1-light.svg" />
-      <img width="32%" alt="GitHub" src="./profile/cards/link-1-dark.svg" />
-    </picture>
-  </a>
-  <a href="https://www.linkedin.com/in/rajdeepghosh2003/">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link-2-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./profile/cards/link-2-light.svg" />
-      <img width="32%" alt="LinkedIn" src="./profile/cards/link-2-dark.svg" />
-    </picture>
-  </a>
-  <a href="mailto:grajdeep457@gmail.com">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link-3-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./profile/cards/link-3-light.svg" />
-      <img width="32%" alt="Email" src="./profile/cards/link-3-dark.svg" />
-    </picture>
-  </a>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/weekday-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./profile/cards/weekday-light.svg" />
+    <img width="100%" alt="Weekday commit activity" src="./profile/cards/weekday-dark.svg" />
+  </picture>
 </p>
+
+<p align="center"><a href="https://github.com/RdeepGhosh-2003/Sales-Profitability-Discount-Effectiveness"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/latest-shipped-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./profile/cards/latest-shipped-light.svg" /><img width="100%" alt="Latest shipped repository" src="./profile/cards/latest-shipped-dark.svg" /></picture></a></p>
+
+<p align="center"><a href="https://github.com/RdeepGhosh-2003"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link-1-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./profile/cards/link-1-light.svg" /><img width="32%" alt="GitHub" src="./profile/cards/link-1-dark.svg" /></picture></a> &#160; <a href="https://www.linkedin.com/in/rajdeepghosh2003/"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link-2-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./profile/cards/link-2-light.svg" /><img width="32%" alt="LinkedIn" src="./profile/cards/link-2-dark.svg" /></picture></a> &#160; <a href="mailto:grajdeep457@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link-3-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./profile/cards/link-3-light.svg" /><img width="32%" alt="Email" src="./profile/cards/link-3-dark.svg" /></picture></a></p>
 
 <details>
   <summary>Certifications &amp; Experience</summary>

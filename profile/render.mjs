@@ -805,17 +805,140 @@ function renderActivityColumnGraphSVG(config, data, themeName) {
 </svg>`;
 }
 
-function buildReadme(config) {
+function truncateText(str, maxLen) {
+  const s = String(str ?? "");
+  return s.length > maxLen ? `${s.slice(0, maxLen - 1)}…` : s;
+}
+
+function renderLatestShippedSVG(config, data, themeName) {
+  const th = getTheme(config, themeName);
+  const s = data.latestShipped || {
+    name: "Sales-Profitability-Discount-Effectiveness",
+    lang: "Analytics",
+    commitMsg: "Add files via upload",
+    pushedAt: new Date().toISOString()
+  };
+  const dateObj = new Date(s.pushedAt || Date.now());
+  const dateStr = isNaN(dateObj.getTime())
+    ? "Recently"
+    : dateObj.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+  const repoLabel = truncateText(s.name, 42);
+  const commitLabel = truncateText(`commit: "${s.commitMsg}"`, 64);
+  const tagText = truncateText(s.lang || "Repo", 16);
+  const tagW = Math.max(92, tagText.length * 10.5 + 26);
+  const tagX = 1134 - tagW;
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1280" height="106" viewBox="0 0 1280 106" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    @keyframes dotPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+    @keyframes sheenMove { 0% { transform: translateX(-340px); } 45%, 100% { transform: translateX(1320px); } }
+    .ship-dot { animation: dotPulse 1.8s ease-in-out infinite; }
+    .sheen { animation: sheenMove 4.5s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) { .sheen { animation: none; opacity: 0; } }
+  </style>
+  <defs>
+    <clipPath id="shippedClip"><rect width="1280" height="106" rx="14"/></clipPath>
+    <linearGradient id="shippedSheen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="${themeName === "dark" ? "0.07" : "0.28"}"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <g clip-path="url(#shippedClip)">
+    <rect width="1280" height="106" rx="14" fill="${th.card}" stroke="${th.border}" stroke-width="1.5"/>
+    <rect x="0" y="0" width="320" height="106" fill="url(#shippedSheen)" class="sheen"/>
+  </g>
+  <rect width="1280" height="106" rx="14" fill="none" stroke="${th.border}" stroke-width="1.5"/>
+
+  <rect x="24" y="29" width="212" height="48" rx="10" fill="${th.shades[1]}"/>
+  <circle cx="46" cy="53" r="5.5" fill="#22c55e" class="ship-dot"/>
+  <text x="62" y="59" fill="${th.accent}" font-size="16.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">LATEST SHIPPED</text>
+
+  <text x="258" y="45" fill="${th.accent}" font-size="21" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">${esc(repoLabel)}</text>
+  <text x="258" y="75" fill="${th.muted}" font-size="17" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">${esc(commitLabel)}</text>
+
+  <rect x="${tagX}" y="34" width="${tagW}" height="38" rx="8" fill="${th.shades[0]}" stroke="${th.border}" stroke-width="1"/>
+  <text x="${tagX + tagW / 2}" y="59" text-anchor="middle" fill="${th.text}" font-size="16" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">${esc(tagText)}</text>
+  <text x="1252" y="59" text-anchor="end" fill="${th.muted}" font-size="17" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">${esc(dateStr)}</text>
+</svg>`;
+}
+
+function renderWeekdayActivitySVG(config, data, themeName) {
+  const th = getTheme(config, themeName);
+  const weekdays = (Array.isArray(data.weekdays) && data.weekdays.length === 7)
+    ? data.weekdays
+    : [
+        { day: "Mon", count: 53 }, { day: "Tue", count: 87 }, { day: "Wed", count: 52 },
+        { day: "Thu", count: 160 }, { day: "Fri", count: 82 }, { day: "Sat", count: 70 },
+        { day: "Sun", count: 37 }
+      ];
+
+  const total = weekdays.reduce((a, b) => a + b.count, 0) || 1;
+  const maxCount = Math.max(1, ...weekdays.map((w) => w.count));
+  const peak = weekdays.reduce((best, cur) => (cur.count > best.count ? cur : best), weekdays[0]);
+  const peakPct = Math.round((peak.count / total) * 100);
+
+  const trackX = 104;
+  const trackW = 1054;
+  const barH = 22;
+  const rowStep = 38;
+  const startY = 66;
+  const height = startY + weekdays.length * rowStep + 14;
+
+  const rowsXml = weekdays.map((w, idx) => {
+    const y = startY + idx * rowStep;
+    const isPeak = w.day === peak.day && w.count > 0;
+    const fillW = w.count === 0 ? 0 : Math.max(14, Math.round((w.count / maxCount) * trackW));
+    const barColor = isPeak ? th.accent : th.shades[3];
+    const textColor = isPeak ? th.accent : th.text;
+    const cls = isPeak ? `class="peak-bar"` : "";
+
+    return `<g>
+      <text x="34" y="${y + 17}" fill="${isPeak ? th.accent : th.muted}" font-size="18" font-weight="${isPeak ? "700" : "600"}" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">${esc(w.day)}</text>
+      <rect x="${trackX}" y="${y}" width="${trackW}" height="${barH}" rx="6" fill="${th.shades[0]}"/>
+      ${fillW > 0 ? `<rect x="${trackX}" y="${y}" width="${fillW}" height="${barH}" rx="6" fill="${barColor}" ${cls}/>` : ""}
+      <text x="1246" y="${y + 17}" text-anchor="end" fill="${textColor}" font-size="18" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">${w.count}</text>
+    </g>`;
+  }).join("\n  ");
+
+  const pillText = `Peak: ${peak.day} (${peak.count} • ${peakPct}%)`;
+  const pillW = Math.max(220, pillText.length * 10.2 + 28);
+  const pillX = 1246 - pillW;
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1280" height="${height}" viewBox="0 0 1280 ${height}" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    @keyframes peakGlow {
+      0%, 100% { filter: brightness(1); }
+      50% { filter: brightness(1.35) drop-shadow(0 0 6px ${th.accent}); }
+    }
+    .peak-bar { animation: peakGlow 2.2s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) { .peak-bar { animation: none; } }
+  </style>
+  <rect width="1280" height="${height}" rx="14" fill="${th.card}" stroke="${th.border}" stroke-width="1.5"/>
+
+  <text x="34" y="38" fill="${th.text}" font-size="18.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">rhythm</text>
+  <text x="120" y="38" fill="${th.muted}" font-size="18.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">commits by weekday</text>
+
+  <rect x="${pillX}" y="16" width="${pillW}" height="32" rx="16" fill="${th.shades[1]}"/>
+  <text x="${pillX + pillW / 2}" y="38" text-anchor="middle" fill="${th.accent}" font-size="16" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">${esc(pillText)}</text>
+
+  ${rowsXml}
+</svg>`;
+}
+
+function buildReadme(config, data) {
+  // No whitespace between <a> tags so GitHub doesn't render blue underline dots between cards
   const socialLinks = config.links.map((l, idx) => {
     const n = idx + 1;
-    return `  <a href="${l.url}">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link-${n}-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./profile/cards/link-${n}-light.svg" />
-      <img width="32%" alt="${esc(l.label)}" src="./profile/cards/link-${n}-dark.svg" />
-    </picture>
-  </a>`;
-  }).join("\n");
+    return `<a href="${l.url}"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link-${n}-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./profile/cards/link-${n}-light.svg" /><img width="32%" alt="${esc(l.label)}" src="./profile/cards/link-${n}-dark.svg" /></picture></a>`;
+  }).join(" &#160; ");
+
+  const shippedUrl = (data && data.latestShipped && data.latestShipped.url)
+    ? data.latestShipped.url
+    : `https://github.com/${config.username}`;
 
   return `<!-- Auto-rendered by profile/render.mjs — edit profile/config.json to customize -->
 
@@ -881,8 +1004,16 @@ function buildReadme(config) {
 </p>
 
 <p align="center">
-${socialLinks}
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/weekday-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./profile/cards/weekday-light.svg" />
+    <img width="100%" alt="Weekday commit activity" src="./profile/cards/weekday-dark.svg" />
+  </picture>
 </p>
+
+<p align="center"><a href="${shippedUrl}"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/latest-shipped-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./profile/cards/latest-shipped-light.svg" /><img width="100%" alt="Latest shipped repository" src="./profile/cards/latest-shipped-dark.svg" /></picture></a></p>
+
+<p align="center">${socialLinks}</p>
 
 <details>
   <summary>Certifications &amp; Experience</summary>
@@ -945,6 +1076,8 @@ async function main() {
     await fs.writeFile(path.join(CARDS_DIR, `snake-${theme}.svg`), renderSnakeSVG(config, data, theme));
     await fs.writeFile(path.join(CARDS_DIR, `streak-kpis-${theme}.svg`), renderStreakKPIsSVG(config, data, theme));
     await fs.writeFile(path.join(CARDS_DIR, `activity-${theme}.svg`), renderActivityColumnGraphSVG(config, data, theme));
+    await fs.writeFile(path.join(CARDS_DIR, `weekday-${theme}.svg`), renderWeekdayActivitySVG(config, data, theme));
+    await fs.writeFile(path.join(CARDS_DIR, `latest-shipped-${theme}.svg`), renderLatestShippedSVG(config, data, theme));
 
     for (let i = 0; i < config.links.length; i++) {
       await fs.writeFile(
@@ -954,7 +1087,7 @@ async function main() {
     }
   }
 
-  await fs.writeFile(path.join(ROOT, "README.md"), buildReadme(config));
+  await fs.writeFile(path.join(ROOT, "README.md"), buildReadme(config, data));
   console.log(`Rendered updated dark/light SVG cards into ${CARDS_DIR} and updated README.md.`);
 }
 

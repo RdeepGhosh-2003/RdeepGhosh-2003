@@ -45,6 +45,49 @@ function computeStreaks(days) {
   return { current, longest };
 }
 
+function buildWeekdaysFromDays(days) {
+  const wk = [0, 0, 0, 0, 0, 0, 0]; // Sun..Sat
+  for (const d of days) {
+    const idx = new Date(`${d.date}T00:00:00Z`).getUTCDay();
+    wk[idx] += d.count;
+  }
+  return [
+    { day: "Mon", count: wk[1] },
+    { day: "Tue", count: wk[2] },
+    { day: "Wed", count: wk[3] },
+    { day: "Thu", count: wk[4] },
+    { day: "Fri", count: wk[5] },
+    { day: "Sat", count: wk[6] },
+    { day: "Sun", count: wk[0] }
+  ];
+}
+
+async function fetchLatestShipped(username, token) {
+  const headers = { "User-Agent": "profile-cards-generator" };
+  if (token) headers.Authorization = `Bearer ${token}`;
+  try {
+    const repos = await fetch(`https://api.github.com/users/${username}/repos?sort=pushed&per_page=10`, { headers }).then((r) => r.ok ? r.json() : []);
+    const target = Array.isArray(repos)
+      ? repos.find((r) => r.name.toLowerCase() !== username.toLowerCase()) || repos[0]
+      : null;
+    if (!target) return null;
+    let commitMsg = target.description || "Updated repository";
+    const commits = await fetch(`https://api.github.com/repos/${username}/${target.name}/commits?per_page=1`, { headers }).then((r) => r.ok ? r.json() : []);
+    if (Array.isArray(commits) && commits[0]?.commit?.message) {
+      commitMsg = commits[0].commit.message.split("\n")[0];
+    }
+    return {
+      name: target.name,
+      url: target.html_url,
+      lang: target.language || "Analytics",
+      commitMsg,
+      pushedAt: target.pushed_at
+    };
+  } catch {
+    return null;
+  }
+}
+
 function buildMonthlyFromDays(days) {
   // Aggregate the trailing 12 calendar months ending at the last date in `days`
   const byMonth = new Map();
@@ -150,6 +193,7 @@ async function fetchViaGraphQL(username, token) {
 
   const totalContributions = u.contributionsCollection.contributionCalendar.totalContributions;
   const streaks = computeStreaks(days);
+  const latestShipped = await fetchLatestShipped(username, token);
 
   return {
     source: "graphql",
@@ -165,6 +209,8 @@ async function fetchViaGraphQL(username, token) {
     longestStreak: streaks.longest,
     languages,
     monthly: buildMonthlyFromDays(days),
+    weekdays: buildWeekdaysFromDays(days),
+    latestShipped,
     calendarLevels: days.slice(-252).map((d) => d.level)
   };
 }
@@ -235,6 +281,8 @@ async function fetchPublicFallback(username) {
     languages[0].pct += 100 - pctSum;
   }
 
+  const latestShipped = await fetchLatestShipped(username, "");
+
   return {
     source: "public-fallback",
     updatedAt: new Date().toISOString(),
@@ -254,6 +302,8 @@ async function fetchPublicFallback(username) {
       { name: "Jupyter Notebook", color: "#DA5B0B", pct: 7 }
     ],
     monthly: buildMonthlyFromDays(days),
+    weekdays: buildWeekdaysFromDays(days),
+    latestShipped,
     calendarLevels: days.slice(-252).map((d) => d.level)
   };
 }
