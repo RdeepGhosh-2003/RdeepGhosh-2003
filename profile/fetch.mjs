@@ -115,7 +115,11 @@ async function fetchViaGraphQL(username, token) {
   const u = json.data.user;
   const days = u.contributionsCollection.contributionCalendar.weeks
     .flatMap((w) => w.contributionDays)
-    .map((d) => ({ date: d.date, count: d.contributionCount }))
+    .map((d) => ({
+      date: d.date,
+      count: d.contributionCount,
+      level: d.contributionCount === 0 ? 0 : d.contributionCount <= 2 ? 1 : d.contributionCount <= 5 ? 2 : d.contributionCount <= 9 ? 3 : 4
+    }))
     .sort((a, b) => a.date.localeCompare(b.date));
 
   const langMap = new Map();
@@ -160,7 +164,8 @@ async function fetchViaGraphQL(username, token) {
     currentStreak: streaks.current,
     longestStreak: streaks.longest,
     languages,
-    monthly: buildMonthlyFromDays(days)
+    monthly: buildMonthlyFromDays(days),
+    calendarLevels: days.slice(-252).map((d) => d.level)
   };
 }
 
@@ -248,7 +253,8 @@ async function fetchPublicFallback(username) {
       { name: "HTML", color: "#E34F26", pct: 13 },
       { name: "Jupyter Notebook", color: "#DA5B0B", pct: 7 }
     ],
-    monthly: buildMonthlyFromDays(days)
+    monthly: buildMonthlyFromDays(days),
+    calendarLevels: days.slice(-252).map((d) => d.level)
   };
 }
 

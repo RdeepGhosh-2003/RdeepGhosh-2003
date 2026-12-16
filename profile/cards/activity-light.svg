@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg width="1280" height="252" viewBox="0 0 1280 252" xmlns="http://www.w3.org/2000/svg">
+<svg width="1280" height="276" viewBox="0 0 1280 276" xmlns="http://www.w3.org/2000/svg">
   <style>
     @keyframes bottomUpGlow {
       0%, 55%, 100% { filter: brightness(1); transform: scale(1); }
@@ -10,72 +10,72 @@
     .live-dot { animation: livePulse 1.8s ease-in-out infinite; }
     @media (prefers-reduced-motion: reduce) { .col-glow { animation: none; } }
   </style>
-  <rect width="1280" height="252" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <rect width="1280" height="276" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
 
-  <text x="34" y="34" fill="#1f2328" font-size="14" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">activity</text>
-  <text x="112" y="34" fill="#59636e" font-size="14" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">commits / month (2026)</text>
+  <text x="34" y="38" fill="#1f2328" font-size="18.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">activity</text>
+  <text x="134" y="38" fill="#59636e" font-size="18.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">commits / month (2026)</text>
 
-  <circle cx="1058" cy="29" r="4.5" fill="#22c55e" class="live-dot"/>
-  <text x="1246" y="34" text-anchor="end" fill="#22c55e" font-size="12.5" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Live • 2s bottom-up glow</text>
+  <circle cx="1012" cy="32" r="5" fill="#22c55e" class="live-dot"/>
+  <text x="1246" y="38" text-anchor="end" fill="#22c55e" font-size="16" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Live • 2s bottom-up glow</text>
 
   <g>
-      <text x="88" y="181" text-anchor="middle" fill="#59636e" font-size="13" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">0</text>
-      <rect x="66" y="193" width="44" height="11" rx="3" fill="#ebedf0" />
-      <text x="88" y="228" text-anchor="middle" fill="#59636e" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Jan</text>
+      <text x="88" y="197" text-anchor="middle" fill="#59636e" font-size="17" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">0</text>
+      <rect x="64" y="210" width="48" height="12" rx="3" fill="#ebedf0" />
+      <text x="88" y="252" text-anchor="middle" fill="#59636e" font-size="17.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Jan</text>
     </g>
   <g>
-      <text x="188" y="181" text-anchor="middle" fill="#59636e" font-size="13" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">0</text>
-      <rect x="166" y="193" width="44" height="11" rx="3" fill="#ebedf0" />
-      <text x="188" y="228" text-anchor="middle" fill="#59636e" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Feb</text>
+      <text x="188" y="197" text-anchor="middle" fill="#59636e" font-size="17" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">0</text>
+      <rect x="164" y="210" width="48" height="12" rx="3" fill="#ebedf0" />
+      <text x="188" y="252" text-anchor="middle" fill="#59636e" font-size="17.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Feb</text>
     </g>
   <g>
-      <text x="288" y="181" text-anchor="middle" fill="#59636e" font-size="13" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">0</text>
-      <rect x="266" y="193" width="44" height="11" rx="3" fill="#ebedf0" />
-      <text x="288" y="228" text-anchor="middle" fill="#59636e" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Mar</text>
+      <text x="288" y="197" text-anchor="middle" fill="#59636e" font-size="17" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">0</text>
+      <rect x="264" y="210" width="48" height="12" rx="3" fill="#ebedf0" />
+      <text x="288" y="252" text-anchor="middle" fill="#59636e" font-size="17.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Mar</text>
     </g>
   <g>
-      <text x="388" y="181" text-anchor="middle" fill="#1f2328" font-size="13" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">21</text>
-      <rect x="366" y="193" width="44" height="11" rx="3" fill="#bae6fd" class="col-glow" style="animation-delay:0.00s"/>
-      <text x="388" y="228" text-anchor="middle" fill="#59636e" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Apr</text>
+      <text x="388" y="197" text-anchor="middle" fill="#1f2328" font-size="17" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">21</text>
+      <rect x="364" y="210" width="48" height="12" rx="3" fill="#bae6fd" class="col-glow" style="animation-delay:0.00s"/>
+      <text x="388" y="252" text-anchor="middle" fill="#59636e" font-size="17.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Apr</text>
     </g>
   <g>
-      <text x="488" y="181" text-anchor="middle" fill="#1f2328" font-size="13" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">15</text>
-      <rect x="466" y="193" width="44" height="11" rx="3" fill="#bae6fd" class="col-glow" style="animation-delay:0.00s"/>
-      <text x="488" y="228" text-anchor="middle" fill="#59636e" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">May</text>
+      <text x="488" y="197" text-anchor="middle" fill="#1f2328" font-size="17" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">15</text>
+      <rect x="464" y="210" width="48" height="12" rx="3" fill="#bae6fd" class="col-glow" style="animation-delay:0.00s"/>
+      <text x="488" y="252" text-anchor="middle" fill="#59636e" font-size="17.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">May</text>
     </g>
   <g>
-      <text x="588" y="166" text-anchor="middle" fill="#1f2328" font-size="13" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">31</text>
-      <rect x="566" y="193" width="44" height="11" rx="3" fill="#bae6fd" class="col-glow" style="animation-delay:0.00s"/><rect x="566" y="178" width="44" height="11" rx="3" fill="#0c4a6e" class="col-glow" style="animation-delay:0.14s"/>
-      <text x="588" y="228" text-anchor="middle" fill="#59636e" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Jun</text>
+      <text x="588" y="181" text-anchor="middle" fill="#1f2328" font-size="17" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">31</text>
+      <rect x="564" y="210" width="48" height="12" rx="3" fill="#bae6fd" class="col-glow" style="animation-delay:0.00s"/><rect x="564" y="194" width="48" height="12" rx="3" fill="#0c4a6e" class="col-glow" style="animation-delay:0.14s"/>
+      <text x="588" y="252" text-anchor="middle" fill="#59636e" font-size="17.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Jun</text>
     </g>
   <g>
-      <text x="688" y="151" text-anchor="middle" fill="#1f2328" font-size="13" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">54</text>
-      <rect x="666" y="193" width="44" height="11" rx="3" fill="#bae6fd" class="col-glow" style="animation-delay:0.00s"/><rect x="666" y="178" width="44" height="11" rx="3" fill="#0284c7" class="col-glow" style="animation-delay:0.14s"/><rect x="666" y="163" width="44" height="11" rx="3" fill="#0c4a6e" class="col-glow" style="animation-delay:0.28s"/>
-      <text x="688" y="228" text-anchor="middle" fill="#59636e" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Jul</text>
+      <text x="688" y="165" text-anchor="middle" fill="#1f2328" font-size="17" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">54</text>
+      <rect x="664" y="210" width="48" height="12" rx="3" fill="#bae6fd" class="col-glow" style="animation-delay:0.00s"/><rect x="664" y="194" width="48" height="12" rx="3" fill="#0284c7" class="col-glow" style="animation-delay:0.14s"/><rect x="664" y="178" width="48" height="12" rx="3" fill="#0c4a6e" class="col-glow" style="animation-delay:0.28s"/>
+      <text x="688" y="252" text-anchor="middle" fill="#59636e" font-size="17.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Jul</text>
     </g>
   <g>
-      <text x="788" y="61" text-anchor="middle" fill="#1f2328" font-size="13" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">183</text>
-      <rect x="766" y="193" width="44" height="11" rx="3" fill="#bae6fd" class="col-glow" style="animation-delay:0.00s"/><rect x="766" y="178" width="44" height="11" rx="3" fill="#bae6fd" class="col-glow" style="animation-delay:0.14s"/><rect x="766" y="163" width="44" height="11" rx="3" fill="#38bdf8" class="col-glow" style="animation-delay:0.28s"/><rect x="766" y="148" width="44" height="11" rx="3" fill="#38bdf8" class="col-glow" style="animation-delay:0.42s"/><rect x="766" y="133" width="44" height="11" rx="3" fill="#0284c7" class="col-glow" style="animation-delay:0.56s"/><rect x="766" y="118" width="44" height="11" rx="3" fill="#0284c7" class="col-glow" style="animation-delay:0.70s"/><rect x="766" y="103" width="44" height="11" rx="3" fill="#0369a1" class="col-glow" style="animation-delay:0.84s"/><rect x="766" y="88" width="44" height="11" rx="3" fill="#0369a1" class="col-glow" style="animation-delay:0.98s"/><rect x="766" y="73" width="44" height="11" rx="3" fill="#0c4a6e" class="col-glow" style="animation-delay:1.12s"/>
-      <text x="788" y="228" text-anchor="middle" fill="#59636e" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Aug</text>
+      <text x="788" y="69" text-anchor="middle" fill="#1f2328" font-size="17" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">183</text>
+      <rect x="764" y="210" width="48" height="12" rx="3" fill="#bae6fd" class="col-glow" style="animation-delay:0.00s"/><rect x="764" y="194" width="48" height="12" rx="3" fill="#bae6fd" class="col-glow" style="animation-delay:0.14s"/><rect x="764" y="178" width="48" height="12" rx="3" fill="#38bdf8" class="col-glow" style="animation-delay:0.28s"/><rect x="764" y="162" width="48" height="12" rx="3" fill="#38bdf8" class="col-glow" style="animation-delay:0.42s"/><rect x="764" y="146" width="48" height="12" rx="3" fill="#0284c7" class="col-glow" style="animation-delay:0.56s"/><rect x="764" y="130" width="48" height="12" rx="3" fill="#0284c7" class="col-glow" style="animation-delay:0.70s"/><rect x="764" y="114" width="48" height="12" rx="3" fill="#0369a1" class="col-glow" style="animation-delay:0.84s"/><rect x="764" y="98" width="48" height="12" rx="3" fill="#0369a1" class="col-glow" style="animation-delay:0.98s"/><rect x="764" y="82" width="48" height="12" rx="3" fill="#0c4a6e" class="col-glow" style="animation-delay:1.12s"/>
+      <text x="788" y="252" text-anchor="middle" fill="#59636e" font-size="17.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Aug</text>
     </g>
   <g>
-      <text x="888" y="151" text-anchor="middle" fill="#1f2328" font-size="13" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">62</text>
-      <rect x="866" y="193" width="44" height="11" rx="3" fill="#bae6fd" class="col-glow" style="animation-delay:0.00s"/><rect x="866" y="178" width="44" height="11" rx="3" fill="#0284c7" class="col-glow" style="animation-delay:0.14s"/><rect x="866" y="163" width="44" height="11" rx="3" fill="#0c4a6e" class="col-glow" style="animation-delay:0.28s"/>
-      <text x="888" y="228" text-anchor="middle" fill="#59636e" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Sep</text>
+      <text x="888" y="165" text-anchor="middle" fill="#1f2328" font-size="17" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">57</text>
+      <rect x="864" y="210" width="48" height="12" rx="3" fill="#bae6fd" class="col-glow" style="animation-delay:0.00s"/><rect x="864" y="194" width="48" height="12" rx="3" fill="#0284c7" class="col-glow" style="animation-delay:0.14s"/><rect x="864" y="178" width="48" height="12" rx="3" fill="#0c4a6e" class="col-glow" style="animation-delay:0.28s"/>
+      <text x="888" y="252" text-anchor="middle" fill="#59636e" font-size="17.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Sep</text>
     </g>
   <g>
-      <text x="988" y="151" text-anchor="middle" fill="#1f2328" font-size="13" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">63</text>
-      <rect x="966" y="193" width="44" height="11" rx="3" fill="#bae6fd" class="col-glow" style="animation-delay:0.00s"/><rect x="966" y="178" width="44" height="11" rx="3" fill="#0284c7" class="col-glow" style="animation-delay:0.14s"/><rect x="966" y="163" width="44" height="11" rx="3" fill="#0c4a6e" class="col-glow" style="animation-delay:0.28s"/>
-      <text x="988" y="228" text-anchor="middle" fill="#59636e" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Oct</text>
+      <text x="988" y="165" text-anchor="middle" fill="#1f2328" font-size="17" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">56</text>
+      <rect x="964" y="210" width="48" height="12" rx="3" fill="#bae6fd" class="col-glow" style="animation-delay:0.00s"/><rect x="964" y="194" width="48" height="12" rx="3" fill="#0284c7" class="col-glow" style="animation-delay:0.14s"/><rect x="964" y="178" width="48" height="12" rx="3" fill="#0c4a6e" class="col-glow" style="animation-delay:0.28s"/>
+      <text x="988" y="252" text-anchor="middle" fill="#59636e" font-size="17.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Oct</text>
     </g>
   <g>
-      <text x="1088" y="136" text-anchor="middle" fill="#1f2328" font-size="13" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">72</text>
-      <rect x="1066" y="193" width="44" height="11" rx="3" fill="#bae6fd" class="col-glow" style="animation-delay:0.00s"/><rect x="1066" y="178" width="44" height="11" rx="3" fill="#38bdf8" class="col-glow" style="animation-delay:0.14s"/><rect x="1066" y="163" width="44" height="11" rx="3" fill="#0284c7" class="col-glow" style="animation-delay:0.28s"/><rect x="1066" y="148" width="44" height="11" rx="3" fill="#0c4a6e" class="col-glow" style="animation-delay:0.42s"/>
-      <text x="1088" y="228" text-anchor="middle" fill="#59636e" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Nov</text>
+      <text x="1088" y="149" text-anchor="middle" fill="#1f2328" font-size="17" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">72</text>
+      <rect x="1064" y="210" width="48" height="12" rx="3" fill="#bae6fd" class="col-glow" style="animation-delay:0.00s"/><rect x="1064" y="194" width="48" height="12" rx="3" fill="#38bdf8" class="col-glow" style="animation-delay:0.14s"/><rect x="1064" y="178" width="48" height="12" rx="3" fill="#0284c7" class="col-glow" style="animation-delay:0.28s"/><rect x="1064" y="162" width="48" height="12" rx="3" fill="#0c4a6e" class="col-glow" style="animation-delay:0.42s"/>
+      <text x="1088" y="252" text-anchor="middle" fill="#59636e" font-size="17.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Nov</text>
     </g>
   <g>
-      <text x="1188" y="166" text-anchor="middle" fill="#1f2328" font-size="13" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">47</text>
-      <rect x="1166" y="193" width="44" height="11" rx="3" fill="#bae6fd" class="col-glow" style="animation-delay:0.00s"/><rect x="1166" y="178" width="44" height="11" rx="3" fill="#0c4a6e" class="col-glow" style="animation-delay:0.14s"/>
-      <text x="1188" y="228" text-anchor="middle" fill="#59636e" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Dec</text>
+      <text x="1188" y="181" text-anchor="middle" fill="#1f2328" font-size="17" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">48</text>
+      <rect x="1164" y="210" width="48" height="12" rx="3" fill="#bae6fd" class="col-glow" style="animation-delay:0.00s"/><rect x="1164" y="194" width="48" height="12" rx="3" fill="#0c4a6e" class="col-glow" style="animation-delay:0.14s"/>
+      <text x="1188" y="252" text-anchor="middle" fill="#59636e" font-size="17.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Dec</text>
     </g>
 </svg>

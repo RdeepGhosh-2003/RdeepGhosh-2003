@@ -19,7 +19,8 @@ const PALETTES = {
       muted: "#8b949e",
       accent: "#38bdf8",
       accentAlt: "#0284c7",
-      shades: ["#161b22", "#0c2d48", "#0e4a7b", "#0284c7", "#38bdf8", "#7dd3fc", "#e0f2fe"]
+      shades: ["#161b22", "#0c2d48", "#0e4a7b", "#0284c7", "#38bdf8", "#7dd3fc", "#e0f2fe"],
+      greens: ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"]
     },
     light: {
       card: "#ffffff",
@@ -29,7 +30,8 @@ const PALETTES = {
       muted: "#59636e",
       accent: "#0284c7",
       accentAlt: "#38bdf8",
-      shades: ["#ebedf0", "#e0f2fe", "#bae6fd", "#38bdf8", "#0284c7", "#0369a1", "#0c4a6e"]
+      shades: ["#ebedf0", "#e0f2fe", "#bae6fd", "#38bdf8", "#0284c7", "#0369a1", "#0c4a6e"],
+      greens: ["#ebedf0", "#9be9a8", "#40c463", "#30a14e", "#216e39"]
     }
   }
 };
@@ -50,7 +52,7 @@ const FONT_5X7 = {
   M: ["10001", "11011", "10101", "10101", "10001", "10001", "10001"],
   N: ["10001", "11001", "10101", "10011", "10001", "10001", "10001"],
   O: ["01110", "10001", "10001", "10001", "10001", "10001", "01110"],
-  P: ["11110", "10001", "10001", "11110", "10000", "10000", "10000"],
+  P: ["11110", "10001", "10001", "11110", "10000", "10000", "00000"].map((r, i) => (i === 6 ? "10000" : r)),
   Q: ["01110", "10001", "10001", "10001", "10101", "10010", "01101"],
   R: ["11110", "10001", "10001", "11110", "10100", "10010", "10001"],
   S: ["01111", "10000", "10000", "01110", "00001", "00001", "11110"],
@@ -116,7 +118,6 @@ async function loadAvatarPixels(size) {
 
   const pixels = [];
   for (let i = 0; i < data.length; i += 3) {
-    // Smooth 12-step quantization preserves crisp facial clarity & natural skin tone
     const r = Math.min(255, Math.round(data[i] / 10) * 10);
     const g = Math.min(255, Math.round(data[i + 1] / 10) * 10);
     const b = Math.min(255, Math.round(data[i + 2] / 10) * 10);
@@ -135,7 +136,6 @@ function renderHeaderSVG(config, avatarPixels, themeName) {
   const cellSize = (step * 0.88).toFixed(2);
   const cellRx = Math.max(0.6, step * 0.88 * 0.22).toFixed(2);
 
-  // 16 diagonal wave bands for 10s build -> hold -> clear -> rebuild SMIL loop
   const BANDS = 16;
   const bands = Array.from({ length: BANDS }, () => []);
   for (let r = 0; r < N; r++) {
@@ -150,7 +150,6 @@ function renderHeaderSVG(config, avatarPixels, themeName) {
 
   const bandGroupsXml = bands
     .map((rects, b) => {
-      // Resting state at t=0 is 1 (immediately visible), then clears diagonally & waves back in every 10s
       const tOutStart = (0.74 + b * 0.004).toFixed(3);
       const tOutEnd = (0.78 + b * 0.004).toFixed(3);
       const tInStart = (0.85 + b * 0.006).toFixed(3);
@@ -162,7 +161,6 @@ function renderHeaderSVG(config, avatarPixels, themeName) {
     })
     .join("\n    ");
 
-  // 5x7 Pixel-Font Name Grid
   const cleanName = (config.shortName || "RAJDEEP").toUpperCase().replace(/[^A-Z0-9\- ]/g, "").slice(0, 9);
   const letterRows = [[], [], [], [], [], [], []];
   cleanName.split("").forEach((ch, idx) => {
@@ -181,7 +179,7 @@ function renderHeaderSVG(config, avatarPixels, themeName) {
   const offsetCol = Math.max(2, Math.floor((gridCols - nameCols) / 2));
   const offsetRow = 2;
   const rightX = 408;
-  const rightY = 44;
+  const rightY = 40;
   const gStep = Math.min(16.5, 830 / gridCols);
   const gSize = (gStep - 3).toFixed(1);
 
@@ -197,7 +195,6 @@ function renderHeaderSVG(config, avatarPixels, themeName) {
       const y = (rightY + r * gStep).toFixed(1);
 
       if (isLetter) {
-        // Resting state at t=0 is lit (shades[6]) -> shimmer sweep -> brief clear -> L-to-R rebuild every 10s
         const tMid1 = 0.24 + c * 0.003;
         const tMid2 = tMid1 + 0.05;
         const tMid3 = tMid2 + 0.05;
@@ -257,37 +254,38 @@ function renderHeaderSVG(config, avatarPixels, themeName) {
 
   <g>${nameCells.join("")}</g>
 
-  <text x="${rightX}" y="288" fill="${th.text}" font-size="22" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">${esc(config.role)}</text>
-  <rect x="${rightX}" y="316" width="14" height="14" rx="3" fill="${th.accent}">
+  <text x="${rightX}" y="286" fill="${th.text}" font-size="26" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">${esc(config.role)}</text>
+  <rect x="${rightX}" y="318" width="16" height="16" rx="3.5" fill="${th.accent}">
     <animate attributeName="opacity" values="1;0.4;1" dur="2s" repeatCount="indefinite"/>
   </rect>
-  <text x="${rightX + 24}" y="329" fill="${th.muted}" font-size="17" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">${esc(config.location)}  •  @${esc(config.username)}</text>
+  <text x="${rightX + 28}" y="333" fill="${th.muted}" font-size="21" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">${esc(config.location)}  •  @${esc(config.username)}</text>
 </svg>`;
 }
 
 function renderAboutSVG(config, themeName) {
   const th = PALETTES[config.palette || "ocean"][themeName];
   const logs = config.aboutLogs || [];
-  const height = 74 + logs.length * 40;
+  const rowStep = 48;
+  const height = 84 + logs.length * rowStep;
 
   const rowsXml = logs.map((item, idx) => {
-    const y = 78 + idx * 40;
+    const y = 86 + idx * rowStep;
     const delay = (idx * 0.25).toFixed(2);
     const badge = item.head
-      ? `<rect x="136" y="${y - 14}" width="112" height="20" rx="4" fill="${th.shades[2]}"/>
-         <text x="192" y="${y}" text-anchor="middle" fill="${th.text}" font-size="12" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">(HEAD -&gt; main)</text>`
+      ? `<rect x="150" y="${y - 18}" width="134" height="24" rx="5" fill="${th.shades[2]}"/>
+         <text x="217" y="${y}" text-anchor="middle" fill="${th.text}" font-size="15" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">(HEAD -&gt; main)</text>`
       : "";
-    const msgX = item.head ? 260 : 138;
+    const msgX = item.head ? 298 : 152;
     return `<g class="row" style="animation-delay:${delay}s">
-      <rect x="34" y="${y - 10}" width="11" height="11" rx="2.5" fill="${item.head ? th.accent : th.shades[1]}" stroke="${th.accent}" stroke-width="2"/>
-      <text x="58" y="${y}" fill="${th.accent}" font-size="14" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">${esc(item.hash)}</text>
+      <rect x="34" y="${y - 13}" width="13" height="13" rx="3" fill="${item.head ? th.accent : th.shades[1]}" stroke="${th.accent}" stroke-width="2"/>
+      <text x="62" y="${y}" fill="${th.accent}" font-size="18" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">${esc(item.hash)}</text>
       ${badge}
-      <text x="${msgX}" y="${y}" fill="${th.text}" font-size="14" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">${esc(item.msg)}</text>
-      <text x="1246" y="${y}" text-anchor="end" fill="${th.muted}" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">${esc(item.date)}</text>
+      <text x="${msgX}" y="${y}" fill="${th.text}" font-size="18" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">${esc(item.msg)}</text>
+      <text x="1246" y="${y}" text-anchor="end" fill="${th.muted}" font-size="16" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">${esc(item.date)}</text>
     </g>`;
   }).join("\n  ");
 
-  const lineLen = Math.max(40, (logs.length - 1) * 40);
+  const lineLen = Math.max(48, (logs.length - 1) * rowStep);
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="1280" height="${height}" viewBox="0 0 1280 ${height}" xmlns="http://www.w3.org/2000/svg">
@@ -307,10 +305,10 @@ function renderAboutSVG(config, themeName) {
     @media (prefers-reduced-motion: reduce) { .branch, .row { animation: none; opacity: 1; stroke-dashoffset: 0; } }
   </style>
   <rect width="1280" height="${height}" rx="14" fill="${th.card}" stroke="${th.border}" stroke-width="1.5"/>
-  <text x="34" y="34" fill="${th.text}" font-size="14" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">about</text>
-  <text x="94" y="34" fill="${th.muted}" font-size="14" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">git log --graph --oneline</text>
-  <text x="1246" y="34" text-anchor="end" fill="${th.muted}" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">${logs.length} commits</text>
-  <line x1="39.5" y1="74" x2="39.5" y2="${74 + lineLen}" stroke="${th.accent}" stroke-width="2.5" stroke-linecap="round" class="branch"/>
+  <text x="34" y="38" fill="${th.text}" font-size="18" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">about</text>
+  <text x="108" y="38" fill="${th.muted}" font-size="18" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">git log --graph --oneline</text>
+  <text x="1246" y="38" text-anchor="end" fill="${th.muted}" font-size="16" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">${logs.length} commits</text>
+  <line x1="40.5" y1="80" x2="40.5" y2="${80 + lineLen}" stroke="${th.accent}" stroke-width="2.5" stroke-linecap="round" class="branch"/>
   ${rowsXml}
 </svg>`;
 }
@@ -320,32 +318,32 @@ function renderStackSVG(config, themeName) {
   const items = config.stack || [];
   const cols = 8;
   const tileW = 142;
-  const tileH = 74;
+  const tileH = 92;
   const gapX = 11;
   const gapY = 12;
   const rows = Math.ceil(items.length / cols);
-  const height = 74 + rows * tileH + (rows - 1) * gapY;
+  const height = 84 + rows * tileH + (rows - 1) * gapY;
 
   const tilesXml = items.map((item, idx) => {
     const r = Math.floor(idx / cols);
     const c = idx % cols;
     const x = 34 + c * (tileW + gapX);
-    const y = 56 + r * (tileH + gapY);
+    const y = 62 + r * (tileH + gapY);
     const delay = (idx * 0.055).toFixed(3);
     const iconData = getIconPath(item.slug);
     const iconColor = item.color || (iconData && iconData.hex) || th.accent;
 
     const iconGraphic = iconData
-      ? `<g transform="translate(${x + tileW / 2 - 11}, ${y + 12}) scale(0.92)">
+      ? `<g transform="translate(${x + tileW / 2 - 14}, ${y + 14}) scale(1.18)">
            <path d="${iconData.d}" fill="${iconColor}"/>
          </g>`
-      : `<rect x="${x + tileW / 2 - 14}" y="${y + 11}" width="28" height="24" rx="5" fill="${iconColor}"/>
-         <text x="${x + tileW / 2}" y="${y + 28}" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700" font-family="ui-monospace, monospace">${esc(item.tag)}</text>`;
+      : `<rect x="${x + tileW / 2 - 16}" y="${y + 13}" width="32" height="28" rx="6" fill="${iconColor}"/>
+         <text x="${x + tileW / 2}" y="${y + 32}" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700" font-family="ui-monospace, monospace">${esc(item.tag)}</text>`;
 
     return `<g class="tile" style="animation-delay:${delay}s; transform-box:fill-box; transform-origin:center;">
       <rect x="${x}" y="${y}" width="${tileW}" height="${tileH}" rx="10" fill="${th.shades[0]}" stroke="${th.border}" stroke-width="1"/>
       ${iconGraphic}
-      <text x="${x + tileW / 2}" y="${y + 57}" text-anchor="middle" fill="${th.text}" font-size="13" font-weight="600" font-family="system-ui, -apple-system, sans-serif">${esc(item.name)}</text>
+      <text x="${x + tileW / 2}" y="${y + 71}" text-anchor="middle" fill="${th.text}" font-size="16.5" font-weight="600" font-family="system-ui, -apple-system, sans-serif">${esc(item.name)}</text>
     </g>`;
   }).join("\n  ");
 
@@ -361,9 +359,9 @@ function renderStackSVG(config, themeName) {
     @media (prefers-reduced-motion: reduce) { .tile { animation: none; opacity: 1; } }
   </style>
   <rect width="1280" height="${height}" rx="14" fill="${th.card}" stroke="${th.border}" stroke-width="1.5"/>
-  <text x="34" y="34" fill="${th.text}" font-size="14" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">stack</text>
-  <text x="94" y="34" fill="${th.muted}" font-size="14" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">ls ~/stack | wc -l</text>
-  <text x="1246" y="34" text-anchor="end" fill="${th.muted}" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">${items.length}</text>
+  <text x="34" y="38" fill="${th.text}" font-size="18" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">stack</text>
+  <text x="108" y="38" fill="${th.muted}" font-size="18" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">ls ~/stack | wc -l</text>
+  <text x="1246" y="38" text-anchor="end" fill="${th.muted}" font-size="16" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">${items.length}</text>
   ${tilesXml}
 </svg>`;
 }
@@ -372,60 +370,59 @@ function renderTerminalSVG(config) {
   const t = config.terminal;
   const stackStr = t.stack.map((s) => `<tspan fill="#ffa657">"${esc(s)}"</tspan>`).join('<tspan fill="#e6edf3">, </tspan>');
   return `<?xml version="1.0" encoding="UTF-8"?>
-<svg width="630" height="360" viewBox="0 0 630 360" xmlns="http://www.w3.org/2000/svg">
+<svg width="630" height="400" viewBox="0 0 630 400" xmlns="http://www.w3.org/2000/svg">
   <style>
     @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
     .cursor { animation: blink 0.9s step-end infinite; }
     .online-dot { animation: pulse 1.8s ease-in-out infinite; }
   </style>
-  <rect width="630" height="360" rx="14" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+  <rect width="630" height="400" rx="14" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
 
-  <circle cx="28" cy="28" r="6" fill="#ff5f56"/>
-  <circle cx="48" cy="28" r="6" fill="#ffbd2e"/>
-  <circle cx="68" cy="28" r="6" fill="#27c93f"/>
-  <text x="90" y="33" fill="#8b949e" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">${esc(config.username)} — bash</text>
+  <circle cx="28" cy="30" r="6.5" fill="#ff5f56"/>
+  <circle cx="49" cy="30" r="6.5" fill="#ffbd2e"/>
+  <circle cx="70" cy="30" r="6.5" fill="#27c93f"/>
+  <text x="94" y="36" fill="#8b949e" font-size="15.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">${esc(config.username)} — bash</text>
 
-  <circle cx="548" cy="28" r="4.5" fill="#3fb950" class="online-dot"/>
-  <text x="560" y="33" fill="#3fb950" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">online</text>
-  <line x1="20" y1="50" x2="610" y2="50" stroke="#30363d" stroke-width="1"/>
+  <circle cx="534" cy="30" r="5" fill="#3fb950" class="online-dot"/>
+  <text x="547" y="36" fill="#3fb950" font-size="15.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">online</text>
+  <line x1="20" y1="54" x2="610" y2="54" stroke="#30363d" stroke-width="1"/>
 
-  <text x="26" y="84" xml:space="preserve" font-size="14" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"><tspan fill="#7ee787">$</tspan><tspan fill="#79c0ff"> cat</tspan><tspan fill="#a5d6ff"> profile.json</tspan></text>
+  <text x="24" y="92" xml:space="preserve" font-size="16" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"><tspan fill="#7ee787">$</tspan><tspan fill="#79c0ff"> cat</tspan><tspan fill="#a5d6ff"> profile.json</tspan></text>
 
-  <line x1="30" y1="104" x2="30" y2="278" stroke="#30363d" stroke-width="2"/>
+  <line x1="26" y1="112" x2="26" y2="314" stroke="#30363d" stroke-width="2"/>
 
-  <text x="44" y="122" xml:space="preserve" font-size="13.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"><tspan fill="#d2a8ff">"role"</tspan><tspan fill="#e6edf3">: </tspan><tspan fill="#a5d6ff">"${esc(t.role)}"</tspan><tspan fill="#e6edf3">,</tspan></text>
-  <text x="44" y="156" xml:space="preserve" font-size="13.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"><tspan fill="#d2a8ff">"currently"</tspan><tspan fill="#e6edf3">: </tspan><tspan fill="#a5d6ff">"${esc(t.currently)}"</tspan><tspan fill="#e6edf3">,</tspan></text>
-  <text x="44" y="190" xml:space="preserve" font-size="13.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"><tspan fill="#d2a8ff">"stack"</tspan><tspan fill="#e6edf3">: [${stackStr}</tspan><tspan fill="#e6edf3">],</tspan></text>
-  <text x="44" y="224" xml:space="preserve" font-size="13.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"><tspan fill="#d2a8ff">"location"</tspan><tspan fill="#e6edf3">: </tspan><tspan fill="#a5d6ff">"${esc(t.location)}"</tspan><tspan fill="#e6edf3">,</tspan></text>
-  <text x="44" y="258" xml:space="preserve" font-size="13.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"><tspan fill="#d2a8ff">"fun_fact"</tspan><tspan fill="#e6edf3">: </tspan><tspan fill="#a5d6ff">"${esc(t.fun_fact)}"</tspan></text>
+  <text x="36" y="134" xml:space="preserve" font-size="15" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"><tspan fill="#d2a8ff">"role"</tspan><tspan fill="#e6edf3">: </tspan><tspan fill="#a5d6ff">"${esc(t.role)}"</tspan><tspan fill="#e6edf3">,</tspan></text>
+  <text x="36" y="172" xml:space="preserve" font-size="15" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"><tspan fill="#d2a8ff">"currently"</tspan><tspan fill="#e6edf3">: </tspan><tspan fill="#a5d6ff">"${esc(t.currently)}"</tspan><tspan fill="#e6edf3">,</tspan></text>
+  <text x="36" y="210" xml:space="preserve" font-size="15" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"><tspan fill="#d2a8ff">"stack"</tspan><tspan fill="#e6edf3">: [${stackStr}</tspan><tspan fill="#e6edf3">],</tspan></text>
+  <text x="36" y="248" xml:space="preserve" font-size="15" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"><tspan fill="#d2a8ff">"location"</tspan><tspan fill="#e6edf3">: </tspan><tspan fill="#a5d6ff">"${esc(t.location)}"</tspan><tspan fill="#e6edf3">,</tspan></text>
+  <text x="36" y="286" xml:space="preserve" font-size="14.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"><tspan fill="#d2a8ff">"fun_fact"</tspan><tspan fill="#e6edf3">: </tspan><tspan fill="#a5d6ff">"${esc(t.fun_fact)}"</tspan></text>
 
-  <line x1="20" y1="304" x2="610" y2="304" stroke="#30363d" stroke-width="1"/>
-  <text x="26" y="335" fill="#7ee787" font-size="14" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">$</text>
-  <rect x="44" y="321" width="9" height="17" fill="#79c0ff" class="cursor"/>
+  <line x1="20" y1="340" x2="610" y2="340" stroke="#30363d" stroke-width="1"/>
+  <text x="24" y="374" fill="#7ee787" font-size="16" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">$</text>
+  <rect x="44" y="358" width="10" height="20" fill="#79c0ff" class="cursor"/>
 </svg>`;
 }
 
-function logBlocks(val, maxBlocks = 7) {
+function logBlocks(val, maxBlocks = 6) {
   if (!val || val <= 0) return 1;
-  return Math.max(1, Math.min(maxBlocks, Math.round(Math.log10(val + 1) * 2.2)));
+  return Math.max(1, Math.min(maxBlocks, Math.round(Math.log10(val + 1) * 2.1)));
 }
 
 function renderCombinedStatsSVG(config, data, themeName) {
   const th = PALETTES[config.palette || "ocean"][themeName];
 
   const towerItems = [
-    { label: "Contrib", value: data.totalContributions.toLocaleString("en-US"), blocks: logBlocks(data.totalContributions, 7) },
-    { label: "Repos",   value: String(data.repos),                             blocks: logBlocks(data.repos, 7) },
-    { label: "PRs",     value: String(data.prs),                               blocks: logBlocks(data.prs, 7) },
-    { label: "Stars",   value: String(data.stars),                             blocks: logBlocks(data.stars, 7) },
-    { label: "Streak",  value: `${data.longestStreak}d`,                       blocks: logBlocks(data.longestStreak, 7) }
+    { label: "Contrib", value: data.totalContributions.toLocaleString("en-US"), blocks: logBlocks(data.totalContributions, 6) },
+    { label: "Repos",   value: String(data.repos),                             blocks: logBlocks(data.repos, 6) },
+    { label: "PRs",     value: String(data.prs),                               blocks: logBlocks(data.prs, 6) },
+    { label: "Stars",   value: String(data.stars),                             blocks: logBlocks(data.stars, 6) },
+    { label: "Streak",  value: `${data.longestStreak}d`,                       blocks: logBlocks(data.longestStreak, 6) }
   ];
 
-  // Dropping block towers with 2s bottom-to-top glow
   const colCenters = [78, 194, 310, 426, 542];
-  const baseBottomY = 236;
-  const blockH = 9;
+  const baseBottomY = 248;
+  const blockH = 10;
   const blockGap = 4;
   const towersXml = towerItems.map((col, colIdx) => {
     const cx = colCenters[colIdx];
@@ -435,18 +432,17 @@ function renderCombinedStatsSVG(config, data, themeName) {
       const shadeIdx = Math.min(6, 2 + Math.floor((b / Math.max(1, col.blocks - 1)) * 4));
       const glowDelay = (b * 0.14).toFixed(2);
       blocksXml.push(
-        `<rect x="${cx - 18}" y="${y}" width="36" height="${blockH}" rx="2.5" fill="${th.shades[shadeIdx]}" class="glow-cell" style="animation-delay:${glowDelay}s"/>`
+        `<rect x="${cx - 20}" y="${y}" width="40" height="${blockH}" rx="2.5" fill="${th.shades[shadeIdx]}" class="glow-cell" style="animation-delay:${glowDelay}s"/>`
       );
     }
-    const topY = baseBottomY - col.blocks * (blockH + blockGap) - 8;
+    const topY = baseBottomY - col.blocks * (blockH + blockGap) - 9;
     return `<g>
-      <text x="${cx}" y="${topY}" text-anchor="middle" fill="${th.accent}" font-size="13" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">${esc(col.value)}</text>
+      <text x="${cx}" y="${topY}" text-anchor="middle" fill="${th.accent}" font-size="16" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">${esc(col.value)}</text>
       ${blocksXml.join("")}
-      <text x="${cx}" y="256" text-anchor="middle" fill="${th.muted}" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">${esc(col.label)}</text>
+      <text x="${cx}" y="270" text-anchor="middle" fill="${th.muted}" font-size="14.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">${esc(col.label)}</text>
     </g>`;
   }).join("\n  ");
 
-  // Language bar + legend
   const barW = 578;
   let curX = 26;
   const barSegments = [];
@@ -454,21 +450,24 @@ function renderCombinedStatsSVG(config, data, themeName) {
   const langs = data.languages || [];
   langs.forEach((l, idx) => {
     const w = idx === langs.length - 1 ? Math.max(4, 26 + barW - curX) : Math.max(6, Math.round((l.pct / 100) * barW));
-    barSegments.push(`<rect x="${curX}" y="290" width="${w}" height="11" fill="${l.color}"/>`);
+    barSegments.push(`<rect x="${curX}" y="302" width="${w}" height="12" fill="${l.color}"/>`);
     curX += w;
 
-    const lx = 26 + idx * 146;
+    // 2x2 grid for generous spacing at larger 15.5px typography
+    const col = idx % 2;
+    const row = Math.floor(idx / 2);
+    const lx = 26 + col * 294;
+    const ly = 342 + row * 28;
     legendItems.push(
-      `<circle cx="${lx + 5}" cy="328" r="5" fill="${l.color}"/>` +
-      `<text x="${lx + 15}" y="332" fill="${th.text}" font-size="12" font-family="system-ui, -apple-system, sans-serif">${esc(l.name.replace("Jupyter Notebook", "Jupyter"))} ${l.pct}%</text>`
+      `<circle cx="${lx + 6}" cy="${ly - 5}" r="6" fill="${l.color}"/>` +
+      `<text x="${lx + 20}" y="${ly}" fill="${th.text}" font-size="15.5" font-weight="500" font-family="system-ui, -apple-system, sans-serif">${esc(l.name.replace("Jupyter Notebook", "Jupyter"))} ${l.pct}%</text>`
     );
   });
 
-  // Grade calculation
   const grade = data.totalContributions >= 500 ? "A+" : data.totalContributions >= 250 ? "A" : "B+";
 
   return `<?xml version="1.0" encoding="UTF-8"?>
-<svg width="630" height="360" viewBox="0 0 630 360" xmlns="http://www.w3.org/2000/svg">
+<svg width="630" height="400" viewBox="0 0 630 400" xmlns="http://www.w3.org/2000/svg">
   <style>
     @keyframes ringDraw { from { stroke-dashoffset: 201; } to { stroke-dashoffset: 40; } }
     @keyframes bottomUpGlow {
@@ -480,29 +479,139 @@ function renderCombinedStatsSVG(config, data, themeName) {
     @media (prefers-reduced-motion: reduce) { .glow-cell { animation: none; } }
   </style>
   <defs>
-    <clipPath id="langBarClip"><rect x="26" y="290" width="${barW}" height="11" rx="5.5"/></clipPath>
+    <clipPath id="langBarClip"><rect x="26" y="302" width="${barW}" height="12" rx="6"/></clipPath>
   </defs>
 
-  <rect width="630" height="360" rx="14" fill="${th.panel}" stroke="${th.border}" stroke-width="1.5"/>
+  <rect width="630" height="400" rx="14" fill="${th.panel}" stroke="${th.border}" stroke-width="1.5"/>
 
-  <text x="26" y="34" fill="${th.muted}" font-size="12" font-weight="700" letter-spacing="1.2" font-family="system-ui, -apple-system, sans-serif">2026 ACTIVITY</text>
-  <text x="26" y="66" fill="${th.text}" font-size="24" font-weight="700" font-family="system-ui, -apple-system, sans-serif">${data.totalContributions.toLocaleString("en-US")} <tspan font-size="13" font-weight="400" fill="${th.muted}">contributions</tspan></text>
-  <text x="26" y="90" fill="${th.muted}" font-size="13" font-family="system-ui, -apple-system, sans-serif">Repos: <tspan font-weight="700" fill="${th.text}">${data.repos}</tspan>   Followers: <tspan font-weight="700" fill="${th.text}">${data.followers}</tspan>   Streak: <tspan font-weight="700" fill="${th.text}">${data.longestStreak}d</tspan></text>
+  <text x="26" y="36" fill="${th.muted}" font-size="14.5" font-weight="700" letter-spacing="1.2" font-family="system-ui, -apple-system, sans-serif">2026 ACTIVITY</text>
+  <text x="26" y="70" xml:space="preserve" fill="${th.text}" font-size="28" font-weight="700" font-family="system-ui, -apple-system, sans-serif">${data.totalContributions.toLocaleString("en-US")} <tspan font-size="16" font-weight="400" fill="${th.muted}">contributions</tspan></text>
+  <text x="26" y="96" xml:space="preserve" fill="${th.muted}" font-size="15.5" font-family="system-ui, -apple-system, sans-serif">Repos: <tspan font-weight="700" fill="${th.text}">${data.repos}</tspan>   Followers: <tspan font-weight="700" fill="${th.text}">${data.followers}</tspan>   Streak: <tspan font-weight="700" fill="${th.text}">${data.longestStreak}d</tspan></text>
 
-  <g transform="translate(562, 56)">
-    <circle cx="0" cy="0" r="32" fill="none" stroke="${th.text}" stroke-opacity="0.14" stroke-width="7"/>
-    <circle cx="0" cy="0" r="32" fill="none" stroke="${th.accent}" stroke-width="7" stroke-linecap="round" transform="rotate(-90)" class="ring-arc"/>
-    <text x="0" y="6" text-anchor="middle" fill="${th.text}" font-size="18" font-weight="700" font-family="system-ui, -apple-system, sans-serif">${grade}</text>
+  <g transform="translate(560, 58)">
+    <circle cx="0" cy="0" r="34" fill="none" stroke="${th.text}" stroke-opacity="0.14" stroke-width="7.5"/>
+    <circle cx="0" cy="0" r="34" fill="none" stroke="${th.accent}" stroke-width="7.5" stroke-linecap="round" transform="rotate(-90)" class="ring-arc"/>
+    <text x="0" y="7" text-anchor="middle" fill="${th.text}" font-size="20" font-weight="700" font-family="system-ui, -apple-system, sans-serif">${grade}</text>
   </g>
 
-  <line x1="26" y1="112" x2="604" y2="112" stroke="${th.border}" stroke-width="1"/>
+  <line x1="26" y1="118" x2="604" y2="118" stroke="${th.border}" stroke-width="1"/>
   ${towersXml}
 
-  <line x1="26" y1="272" x2="604" y2="272" stroke="${th.border}" stroke-width="1"/>
+  <line x1="26" y1="286" x2="604" y2="286" stroke="${th.border}" stroke-width="1"/>
   <g clip-path="url(#langBarClip)">
     ${barSegments.join("")}
   </g>
   ${legendItems.join("")}
+</svg>`;
+}
+
+function renderSnakeSVG(config, data, themeName) {
+  const th = PALETTES[config.palette || "ocean"][themeName];
+  const COLS = 36;
+  const ROWS = 7;
+  const CELL = 24;
+  const GAP = 7;
+  const STEP = CELL + GAP;
+  const gridW = COLS * STEP - GAP;
+  const startX = (1280 - gridW) / 2;
+  const startY = 22;
+  const totalCells = COLS * ROWS; // 252
+  const SNAKE_LEN = 8;
+
+  // Build 36x7 levels from real contribution calendar (or deterministic seed if unavailable)
+  const rawLevels = Array.isArray(data.calendarLevels) && data.calendarLevels.length > 0
+    ? data.calendarLevels.slice(-totalCells)
+    : [];
+  const gridLevels = [];
+  for (let i = 0; i < totalCells; i++) {
+    if (rawLevels.length === totalCells) {
+      gridLevels.push(rawLevels[i]);
+    } else if (i >= totalCells - rawLevels.length) {
+      gridLevels.push(rawLevels[i - (totalCells - rawLevels.length)]);
+    } else {
+      const c = Math.floor(i / ROWS);
+      const r = i % ROWS;
+      const v = (c * 7 + r * 13) % 11;
+      gridLevels.push(v < 4 ? 0 : v < 6 ? 1 : v < 8 ? 2 : v < 10 ? 3 : 4);
+    }
+  }
+
+  // Zig-zag path identical to the demo: down col 0, up col 1, down col 2...
+  const zigPath = [];
+  for (let c = 0; c < COLS; c++) {
+    if (c % 2 === 0) {
+      for (let r = 0; r < ROWS; r++) zigPath.push([c, r]);
+    } else {
+      for (let r = ROWS - 1; r >= 0; r--) zigPath.push([c, r]);
+    }
+  }
+
+  const cellsXml = [];
+  const EATEN_WINDOW = 32;
+  for (let idx = 0; idx < totalCells; idx++) {
+    const [c, r] = zigPath[idx];
+    const lvl = gridLevels[c * ROWS + r] || 0;
+    const x = (startX + c * STEP).toFixed(1);
+    const y = (startY + r * STEP).toFixed(1);
+    const baseColor = th.greens[lvl];
+    const emptyColor = th.greens[0];
+
+    if (lvl === 0) {
+      cellsXml.push(`<rect x="${x}" y="${y}" width="${CELL}" height="${CELL}" rx="4.5" fill="${emptyColor}"/>`);
+    } else {
+      const tEat = idx / totalCells;
+      const tGrow = ((idx + EATEN_WINDOW) % totalCells) / totalCells;
+      let values;
+      let keyTimes;
+      if (tGrow > tEat) {
+        const t1 = Math.max(0.001, tEat);
+        const t2 = Math.min(tGrow - 0.001, t1 + 0.004);
+        const t3 = tGrow;
+        const t4 = Math.min(0.999, t3 + 0.004);
+        values = `${baseColor};${baseColor};${emptyColor};${emptyColor};${baseColor};${baseColor}`;
+        keyTimes = `0;${t1.toFixed(4)};${t2.toFixed(4)};${t3.toFixed(4)};${t4.toFixed(4)};1`;
+      } else {
+        const t1 = Math.max(0.001, tGrow);
+        const t2 = Math.min(tEat - 0.001, t1 + 0.004);
+        const t3 = tEat;
+        const t4 = Math.min(0.999, t3 + 0.004);
+        values = `${emptyColor};${emptyColor};${baseColor};${baseColor};${emptyColor};${emptyColor}`;
+        keyTimes = `0;${t1.toFixed(4)};${t2.toFixed(4)};${t3.toFixed(4)};${t4.toFixed(4)};1`;
+      }
+      cellsXml.push(
+        `<rect x="${x}" y="${y}" width="${CELL}" height="${CELL}" rx="4.5" fill="${baseColor}">` +
+        `<animate attributeName="fill" values="${values}" keyTimes="${keyTimes}" dur="24s" repeatCount="indefinite"/>` +
+        `</rect>`
+      );
+    }
+  }
+
+  // 8 Cyan/Blue snake segments walking discrete zig-zag positions
+  const snakeSegsXml = [];
+  for (let seg = SNAKE_LEN - 1; seg >= 0; seg--) {
+    const xs = [];
+    const ys = [];
+    for (let stepIdx = 0; stepIdx < totalCells; stepIdx++) {
+      const pIdx = (stepIdx - seg + totalCells) % totalCells;
+      const [c, r] = zigPath[pIdx];
+      xs.push((startX + c * STEP - 0.5).toFixed(1));
+      ys.push((startY + r * STEP - 0.5).toFixed(1));
+    }
+    const fill = seg === 0 ? th.accent : th.accentAlt;
+    const opacity = Math.max(0.35, 1 - seg * 0.08).toFixed(2);
+    snakeSegsXml.push(
+      `<rect x="${xs[0]}" y="${ys[0]}" width="${CELL + 1}" height="${CELL + 1}" rx="6" fill="${fill}" opacity="${opacity}">` +
+      `<animate attributeName="x" values="${xs.join(";")}" calcMode="discrete" dur="24s" repeatCount="indefinite"/>` +
+      `<animate attributeName="y" values="${ys.join(";")}" calcMode="discrete" dur="24s" repeatCount="indefinite"/>` +
+      `</rect>`
+    );
+  }
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1280" height="254" viewBox="0 0 1280 254" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1280" height="254" rx="14" fill="${th.card}" stroke="${th.border}" stroke-width="1.5"/>
+  <g>${cellsXml.join("")}</g>
+  <g>${snakeSegsXml.join("")}</g>
 </svg>`;
 }
 
@@ -516,77 +625,16 @@ function renderStreakKPIsSVG(config, data, themeName) {
   const boxes = cards.map((c, idx) => {
     const x = 18 + idx * 418;
     return `<g>
-      <rect x="${x}" y="14" width="406" height="58" rx="10" fill="${th.shades[0]}" stroke="${th.border}" stroke-width="1"/>
-      <text x="${x + 18}" y="48" fill="${th.muted}" font-size="14" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">${esc(c.label)}</text>
-      <text x="${x + 388}" y="49" text-anchor="end" fill="${c.color}" font-size="18" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">${esc(c.value)}</text>
+      <rect x="${x}" y="14" width="406" height="68" rx="10" fill="${th.shades[0]}" stroke="${th.border}" stroke-width="1"/>
+      <text x="${x + 20}" y="54" fill="${th.muted}" font-size="18.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">${esc(c.label)}</text>
+      <text x="${x + 386}" y="55" text-anchor="end" fill="${c.color}" font-size="24" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">${esc(c.value)}</text>
     </g>`;
   }).join("\n  ");
 
   return `<?xml version="1.0" encoding="UTF-8"?>
-<svg width="1280" height="86" viewBox="0 0 1280 86" xmlns="http://www.w3.org/2000/svg">
-  <rect width="1280" height="86" rx="14" fill="${th.card}" stroke="${th.border}" stroke-width="1.5"/>
+<svg width="1280" height="96" viewBox="0 0 1280 96" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1280" height="96" rx="14" fill="${th.card}" stroke="${th.border}" stroke-width="1.5"/>
   ${boxes}
-</svg>`;
-}
-
-function renderProjectsHeaderSVG(config, themeName) {
-  const th = PALETTES[config.palette || "ocean"][themeName];
-  return `<?xml version="1.0" encoding="UTF-8"?>
-<svg width="1280" height="52" viewBox="0 0 1280 52" xmlns="http://www.w3.org/2000/svg">
-  <rect width="1280" height="52" rx="12" fill="${th.card}" stroke="${th.border}" stroke-width="1.5"/>
-  <text x="24" y="31" fill="${th.text}" font-size="14" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">pinned projects</text>
-  <text x="172" y="31" fill="${th.muted}" font-size="14" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">ls ~/pinned</text>
-  <text x="1256" y="31" text-anchor="end" fill="${th.muted}" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">${config.projects.length} repos</text>
-</svg>`;
-}
-
-function wrapText(text, maxChars = 46) {
-  const words = String(text).split(/\s+/);
-  const lines = [];
-  let cur = "";
-  for (const w of words) {
-    if ((cur + " " + w).trim().length > maxChars) {
-      if (cur) lines.push(cur);
-      cur = w;
-    } else {
-      cur = (cur + " " + w).trim();
-    }
-  }
-  if (cur) lines.push(cur);
-  return lines.slice(0, 2);
-}
-
-function renderProjectCardSVG(config, proj, idx, themeName) {
-  const th = PALETTES[config.palette || "ocean"][themeName];
-  const descLines = wrapText(proj.desc, 44);
-
-  let tagX = 20;
-  const tagsXml = (proj.tags || []).slice(0, 3).map((tag) => {
-    const w = tag.length * 8 + 18;
-    const node = `<rect x="${tagX}" y="124" width="${w}" height="24" rx="5" fill="${th.shades[0]}" stroke="${th.border}" stroke-width="1"/>
-      <text x="${tagX + w / 2}" y="140" text-anchor="middle" fill="${th.text}" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">${esc(tag)}</text>`;
-    tagX += w + 8;
-    return node;
-  }).join("");
-
-  const dotX = 396 - (String(proj.lang || "").length * 6.8) - 12;
-  return `<?xml version="1.0" encoding="UTF-8"?>
-<svg width="416" height="166" viewBox="0 0 416 166" xmlns="http://www.w3.org/2000/svg">
-  <style>
-    @keyframes dotPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
-    .lang-dot { animation: dotPulse 2.4s ease-in-out ${(idx * 0.25).toFixed(2)}s infinite; }
-  </style>
-  <g>
-    <rect width="416" height="166" rx="14" fill="${th.card}" stroke="${th.border}" stroke-width="1.5"/>
-    <text x="20" y="34" fill="${th.accent}" font-size="14.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">${esc(proj.displayName || proj.name)}</text>
-    <circle cx="${dotX.toFixed(1)}" cy="28" r="4.5" fill="${proj.langColor || th.accent}" class="lang-dot"/>
-    <text x="396" y="32" text-anchor="end" fill="${th.muted}" font-size="12" font-family="system-ui, -apple-system, sans-serif">${esc(proj.lang)}</text>
-
-    <text x="20" y="68" fill="${th.muted}" font-size="13.5" font-family="system-ui, -apple-system, sans-serif">${esc(descLines[0] || "")}</text>
-    <text x="20" y="90" fill="${th.muted}" font-size="13.5" font-family="system-ui, -apple-system, sans-serif">${esc(descLines[1] || "")}</text>
-
-    ${tagsXml}
-  </g>
 </svg>`;
 }
 
@@ -594,16 +642,16 @@ function renderLinkCardSVG(config, lnk, themeName) {
   const th = PALETTES[config.palette || "ocean"][themeName];
   const iconData = getIconPath(lnk.slug);
   const iconNode = iconData
-    ? `<g transform="translate(27, 29) scale(0.95)"><path d="${iconData.d}" fill="${th.text}"/></g>`
-    : `<text x="39" y="47" text-anchor="middle" fill="${th.text}" font-size="15" font-weight="700" font-family="ui-monospace, monospace">${esc(lnk.icon)}</text>`;
+    ? `<g transform="translate(27, 34) scale(1.15)"><path d="${iconData.d}" fill="${th.text}"/></g>`
+    : `<text x="42" y="54" text-anchor="middle" fill="${th.text}" font-size="18" font-weight="700" font-family="ui-monospace, monospace">${esc(lnk.icon)}</text>`;
 
   return `<?xml version="1.0" encoding="UTF-8"?>
-<svg width="416" height="82" viewBox="0 0 416 82" xmlns="http://www.w3.org/2000/svg">
-  <rect width="416" height="82" rx="14" fill="${th.card}" stroke="${th.border}" stroke-width="1.5"/>
-  <rect x="18" y="19" width="44" height="44" rx="10" fill="${th.shades[2]}"/>
+<svg width="416" height="96" viewBox="0 0 416 96" xmlns="http://www.w3.org/2000/svg">
+  <rect width="416" height="96" rx="14" fill="${th.card}" stroke="${th.border}" stroke-width="1.5"/>
+  <rect x="18" y="22" width="52" height="52" rx="11" fill="${th.shades[2]}"/>
   ${iconNode}
-  <text x="76" y="38" fill="${th.text}" font-size="15" font-weight="700" font-family="system-ui, -apple-system, sans-serif">${esc(lnk.label)}</text>
-  <text x="76" y="58" fill="${th.muted}" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">${esc(lnk.sub)}</text>
+  <text x="84" y="45" fill="${th.text}" font-size="20" font-weight="700" font-family="system-ui, -apple-system, sans-serif">${esc(lnk.label)}</text>
+  <text x="84" y="69" fill="${th.muted}" font-size="16" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">${esc(lnk.sub)}</text>
 </svg>`;
 }
 
@@ -615,7 +663,7 @@ function renderActivityColumnGraphSVG(config, data, themeName) {
         { month: "Jan", commits: 0 }, { month: "Feb", commits: 0 }, { month: "Mar", commits: 0 },
         { month: "Apr", commits: 21 }, { month: "May", commits: 15 }, { month: "Jun", commits: 31 },
         { month: "Jul", commits: 54 }, { month: "Aug", commits: 183 }, { month: "Sep", commits: 62 },
-        { month: "Oct", commits: 63 }, { month: "Nov", commits: 72 }, { month: "Dec", commits: 47 }
+        { month: "Oct", commits: 63 }, { month: "Nov", commits: 72 }, { month: "Dec", commits: 48 }
       ];
 
   const maxCommits = Math.max(1, ...monthly.map((m) => m.commits));
@@ -623,8 +671,8 @@ function renderActivityColumnGraphSVG(config, data, themeName) {
   const colW = 72;
   const colGap = 28;
   const startX = 52;
-  const baseBottomY = 204;
-  const blockH = 11;
+  const baseBottomY = 222;
+  const blockH = 12;
   const blockGap = 4;
 
   const colsXml = monthly.map((m, colIdx) => {
@@ -640,20 +688,20 @@ function renderActivityColumnGraphSVG(config, data, themeName) {
       const delay = (b * 0.14).toFixed(2);
       const cls = m.commits === 0 ? "" : `class="col-glow" style="animation-delay:${delay}s"`;
       blocksXml.push(
-        `<rect x="${cx - 22}" y="${y}" width="44" height="${blockH}" rx="3" fill="${th.shades[shadeIdx]}" ${cls}/>`
+        `<rect x="${cx - 24}" y="${y}" width="48" height="${blockH}" rx="3" fill="${th.shades[shadeIdx]}" ${cls}/>`
       );
     }
 
-    const labelY = baseBottomY - numBlocks * (blockH + blockGap) - 8;
+    const labelY = baseBottomY - numBlocks * (blockH + blockGap) - 9;
     return `<g>
-      <text x="${cx}" y="${labelY}" text-anchor="middle" fill="${m.commits === 0 ? th.muted : th.text}" font-size="13" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">${m.commits}</text>
+      <text x="${cx}" y="${labelY}" text-anchor="middle" fill="${m.commits === 0 ? th.muted : th.text}" font-size="17" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">${m.commits}</text>
       ${blocksXml.join("")}
-      <text x="${cx}" y="228" text-anchor="middle" fill="${th.muted}" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">${esc(m.month)}</text>
+      <text x="${cx}" y="252" text-anchor="middle" fill="${th.muted}" font-size="17.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">${esc(m.month)}</text>
     </g>`;
   }).join("\n  ");
 
   return `<?xml version="1.0" encoding="UTF-8"?>
-<svg width="1280" height="252" viewBox="0 0 1280 252" xmlns="http://www.w3.org/2000/svg">
+<svg width="1280" height="276" viewBox="0 0 1280 276" xmlns="http://www.w3.org/2000/svg">
   <style>
     @keyframes bottomUpGlow {
       0%, 55%, 100% { filter: brightness(1); transform: scale(1); }
@@ -664,31 +712,19 @@ function renderActivityColumnGraphSVG(config, data, themeName) {
     .live-dot { animation: livePulse 1.8s ease-in-out infinite; }
     @media (prefers-reduced-motion: reduce) { .col-glow { animation: none; } }
   </style>
-  <rect width="1280" height="252" rx="14" fill="${th.card}" stroke="${th.border}" stroke-width="1.5"/>
+  <rect width="1280" height="276" rx="14" fill="${th.card}" stroke="${th.border}" stroke-width="1.5"/>
 
-  <text x="34" y="34" fill="${th.text}" font-size="14" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">activity</text>
-  <text x="112" y="34" fill="${th.muted}" font-size="14" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">commits / month (${new Date().getFullYear()})</text>
+  <text x="34" y="38" fill="${th.text}" font-size="18.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">activity</text>
+  <text x="134" y="38" fill="${th.muted}" font-size="18.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">commits / month (${new Date().getFullYear()})</text>
 
-  <circle cx="1058" cy="29" r="4.5" fill="#22c55e" class="live-dot"/>
-  <text x="1246" y="34" text-anchor="end" fill="#22c55e" font-size="12.5" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Live • 2s bottom-up glow</text>
+  <circle cx="1012" cy="32" r="5" fill="#22c55e" class="live-dot"/>
+  <text x="1246" y="38" text-anchor="end" fill="#22c55e" font-size="16" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Live • 2s bottom-up glow</text>
 
   ${colsXml}
 </svg>`;
 }
 
 function buildReadme(config) {
-  const u = config.username;
-  const projectLinks = config.projects.map((p, idx) => {
-    const n = idx + 1;
-    return `  <a href="${p.url}">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-${n}-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./profile/cards/project-${n}-light.svg" />
-      <img width="32%" alt="${esc(p.displayName || p.name)}" src="./profile/cards/project-${n}-dark.svg" />
-    </picture>
-  </a>`;
-  }).join("\n");
-
   const socialLinks = config.links.map((l, idx) => {
     const n = idx + 1;
     return `  <a href="${l.url}">
@@ -741,9 +777,17 @@ function buildReadme(config) {
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/${u}/${u}/output/github-contribution-grid-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/${u}/${u}/output/github-contribution-grid-snake.svg" />
-    <img width="100%" alt="Animated GitHub contribution snake" src="https://raw.githubusercontent.com/${u}/${u}/output/github-contribution-grid-snake-dark.svg" />
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/activity-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./profile/cards/activity-light.svg" />
+    <img width="100%" alt="Monthly commit activity animated column graph" src="./profile/cards/activity-dark.svg" />
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./profile/cards/snake-light.svg" />
+    <img width="100%" alt="Animated GitHub contribution snake" src="./profile/cards/snake-dark.svg" />
   </picture>
 </p>
 
@@ -756,27 +800,7 @@ function buildReadme(config) {
 </p>
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/projects-header-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./profile/cards/projects-header-light.svg" />
-    <img width="100%" alt="Pinned projects header" src="./profile/cards/projects-header-dark.svg" />
-  </picture>
-</p>
-
-<p align="center">
-${projectLinks}
-</p>
-
-<p align="center">
 ${socialLinks}
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/activity-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./profile/cards/activity-light.svg" />
-    <img width="100%" alt="Monthly commit activity animated column graph" src="./profile/cards/activity-dark.svg" />
-  </picture>
 </p>
 
 <details>
@@ -800,8 +824,8 @@ async function main() {
     data = JSON.parse(await fs.readFile(DATA_PATH, "utf8"));
   } catch {
     data = {
-      totalContributions: 548,
-      commits: 548,
+      totalContributions: 549,
+      commits: 549,
       prs: 0,
       issues: 0,
       stars: 0,
@@ -810,17 +834,26 @@ async function main() {
       currentStreak: 3,
       longestStreak: 8,
       languages: [
-        { name: "Python", color: "#3572A5", pct: 62 },
-        { name: "JavaScript", color: "#F7DF1E", pct: 35 },
-        { name: "Jupyter Notebook", color: "#DA5B0B", pct: 2 },
-        { name: "HTML", color: "#E34F26", pct: 1 }
+        { name: "JavaScript", color: "#F7DF1E", pct: 45 },
+        { name: "Python", color: "#3572A5", pct: 31 },
+        { name: "HTML", color: "#E34F26", pct: 15 },
+        { name: "CSS", color: "#563D7C", pct: 9 }
       ],
-      monthly: []
+      monthly: [],
+      calendarLevels: []
     };
   }
 
   await fs.mkdir(CARDS_DIR, { recursive: true });
   const avatarPixels = await loadAvatarPixels(config.pixelRes || 64);
+
+  // Clean out old project-*.svg cards if present so repo stays tidy
+  const existing = await fs.readdir(CARDS_DIR);
+  for (const file of existing) {
+    if (file.startsWith("project-") || file.startsWith("projects-header-")) {
+      await fs.unlink(path.join(CARDS_DIR, file));
+    }
+  }
 
   for (const theme of ["dark", "light"]) {
     await fs.writeFile(path.join(CARDS_DIR, `header-${theme}.svg`), renderHeaderSVG(config, avatarPixels, theme));
@@ -828,16 +861,10 @@ async function main() {
     await fs.writeFile(path.join(CARDS_DIR, `stack-${theme}.svg`), renderStackSVG(config, theme));
     await fs.writeFile(path.join(CARDS_DIR, `terminal-${theme}.svg`), renderTerminalSVG(config));
     await fs.writeFile(path.join(CARDS_DIR, `stats-${theme}.svg`), renderCombinedStatsSVG(config, data, theme));
+    await fs.writeFile(path.join(CARDS_DIR, `snake-${theme}.svg`), renderSnakeSVG(config, data, theme));
     await fs.writeFile(path.join(CARDS_DIR, `streak-kpis-${theme}.svg`), renderStreakKPIsSVG(config, data, theme));
-    await fs.writeFile(path.join(CARDS_DIR, `projects-header-${theme}.svg`), renderProjectsHeaderSVG(config, theme));
     await fs.writeFile(path.join(CARDS_DIR, `activity-${theme}.svg`), renderActivityColumnGraphSVG(config, data, theme));
 
-    for (let i = 0; i < config.projects.length; i++) {
-      await fs.writeFile(
-        path.join(CARDS_DIR, `project-${i + 1}-${theme}.svg`),
-        renderProjectCardSVG(config, config.projects[i], i, theme)
-      );
-    }
     for (let i = 0; i < config.links.length; i++) {
       await fs.writeFile(
         path.join(CARDS_DIR, `link-${i + 1}-${theme}.svg`),
@@ -847,7 +874,7 @@ async function main() {
   }
 
   await fs.writeFile(path.join(ROOT, "README.md"), buildReadme(config));
-  console.log(`Rendered all dark/light SVG cards into ${CARDS_DIR} and updated README.md.`);
+  console.log(`Rendered updated dark/light SVG cards into ${CARDS_DIR} and updated README.md.`);
 }
 
 main().catch((err) => {

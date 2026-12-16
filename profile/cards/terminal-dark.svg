@@ -1,33 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg width="630" height="360" viewBox="0 0 630 360" xmlns="http://www.w3.org/2000/svg">
+<svg width="630" height="400" viewBox="0 0 630 400" xmlns="http://www.w3.org/2000/svg">
   <style>
     @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
     .cursor { animation: blink 0.9s step-end infinite; }
     .online-dot { animation: pulse 1.8s ease-in-out infinite; }
   </style>
-  <rect width="630" height="360" rx="14" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+  <rect width="630" height="400" rx="14" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
 
-  <circle cx="28" cy="28" r="6" fill="#ff5f56"/>
-  <circle cx="48" cy="28" r="6" fill="#ffbd2e"/>
-  <circle cx="68" cy="28" r="6" fill="#27c93f"/>
-  <text x="90" y="33" fill="#8b949e" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">RdeepGhosh-2003 — bash</text>
+  <circle cx="28" cy="30" r="6.5" fill="#ff5f56"/>
+  <circle cx="49" cy="30" r="6.5" fill="#ffbd2e"/>
+  <circle cx="70" cy="30" r="6.5" fill="#27c93f"/>
+  <text x="94" y="36" fill="#8b949e" font-size="15.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">RdeepGhosh-2003 — bash</text>
 
-  <circle cx="548" cy="28" r="4.5" fill="#3fb950" class="online-dot"/>
-  <text x="560" y="33" fill="#3fb950" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">online</text>
-  <line x1="20" y1="50" x2="610" y2="50" stroke="#30363d" stroke-width="1"/>
+  <circle cx="534" cy="30" r="5" fill="#3fb950" class="online-dot"/>
+  <text x="547" y="36" fill="#3fb950" font-size="15.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">online</text>
+  <line x1="20" y1="54" x2="610" y2="54" stroke="#30363d" stroke-width="1"/>
 
-  <text x="26" y="84" xml:space="preserve" font-size="14" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"><tspan fill="#7ee787">$</tspan><tspan fill="#79c0ff"> cat</tspan><tspan fill="#a5d6ff"> profile.json</tspan></text>
+  <text x="24" y="92" xml:space="preserve" font-size="16" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"><tspan fill="#7ee787">$</tspan><tspan fill="#79c0ff"> cat</tspan><tspan fill="#a5d6ff"> profile.json</tspan></text>
 
-  <line x1="30" y1="104" x2="30" y2="278" stroke="#30363d" stroke-width="2"/>
+  <line x1="26" y1="112" x2="26" y2="314" stroke="#30363d" stroke-width="2"/>
 
-  <text x="44" y="122" xml:space="preserve" font-size="13.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"><tspan fill="#d2a8ff">"role"</tspan><tspan fill="#e6edf3">: </tspan><tspan fill="#a5d6ff">"Data Analyst &amp; Automation Builder"</tspan><tspan fill="#e6edf3">,</tspan></text>
-  <text x="44" y="156" xml:space="preserve" font-size="13.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"><tspan fill="#d2a8ff">"currently"</tspan><tspan fill="#e6edf3">: </tspan><tspan fill="#a5d6ff">"Power BI, SQL &amp; AI Agent Analytics"</tspan><tspan fill="#e6edf3">,</tspan></text>
-  <text x="44" y="190" xml:space="preserve" font-size="13.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"><tspan fill="#d2a8ff">"stack"</tspan><tspan fill="#e6edf3">: [<tspan fill="#ffa657">"Python"</tspan><tspan fill="#e6edf3">, </tspan><tspan fill="#ffa657">"SQL"</tspan><tspan fill="#e6edf3">, </tspan><tspan fill="#ffa657">"Power BI"</tspan><tspan fill="#e6edf3">, </tspan><tspan fill="#ffa657">"JavaScript"</tspan></tspan><tspan fill="#e6edf3">],</tspan></text>
-  <text x="44" y="224" xml:space="preserve" font-size="13.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"><tspan fill="#d2a8ff">"location"</tspan><tspan fill="#e6edf3">: </tspan><tspan fill="#a5d6ff">"Ghatshila, Jharkhand, IN"</tspan><tspan fill="#e6edf3">,</tspan></text>
-  <text x="44" y="258" xml:space="preserve" font-size="13.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"><tspan fill="#d2a8ff">"fun_fact"</tspan><tspan fill="#e6edf3">: </tspan><tspan fill="#a5d6ff">"Turning raw data &amp; workflows into auto-pilots"</tspan></text>
+  <text x="36" y="134" xml:space="preserve" font-size="15" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"><tspan fill="#d2a8ff">"role"</tspan><tspan fill="#e6edf3">: </tspan><tspan fill="#a5d6ff">"Data Analyst &amp; Automation Builder"</tspan><tspan fill="#e6edf3">,</tspan></text>
+  <text x="36" y="172" xml:space="preserve" font-size="15" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"><tspan fill="#d2a8ff">"currently"</tspan><tspan fill="#e6edf3">: </tspan><tspan fill="#a5d6ff">"Power BI, SQL &amp; AI Agent Analytics"</tspan><tspan fill="#e6edf3">,</tspan></text>
+  <text x="36" y="210" xml:space="preserve" font-size="15" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"><tspan fill="#d2a8ff">"stack"</tspan><tspan fill="#e6edf3">: [<tspan fill="#ffa657">"Python"</tspan><tspan fill="#e6edf3">, </tspan><tspan fill="#ffa657">"SQL"</tspan><tspan fill="#e6edf3">, </tspan><tspan fill="#ffa657">"Power BI"</tspan><tspan fill="#e6edf3">, </tspan><tspan fill="#ffa657">"JavaScript"</tspan></tspan><tspan fill="#e6edf3">],</tspan></text>
+  <text x="36" y="248" xml:space="preserve" font-size="15" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"><tspan fill="#d2a8ff">"location"</tspan><tspan fill="#e6edf3">: </tspan><tspan fill="#a5d6ff">"Ghatshila, Jharkhand, IN"</tspan><tspan fill="#e6edf3">,</tspan></text>
+  <text x="36" y="286" xml:space="preserve" font-size="14.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"><tspan fill="#d2a8ff">"fun_fact"</tspan><tspan fill="#e6edf3">: </tspan><tspan fill="#a5d6ff">"Turning raw data &amp; workflows into auto-pilots"</tspan></text>
 
-  <line x1="20" y1="304" x2="610" y2="304" stroke="#30363d" stroke-width="1"/>
-  <text x="26" y="335" fill="#7ee787" font-size="14" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">$</text>
-  <rect x="44" y="321" width="9" height="17" fill="#79c0ff" class="cursor"/>
+  <line x1="20" y1="340" x2="610" y2="340" stroke="#30363d" stroke-width="1"/>
+  <text x="24" y="374" fill="#7ee787" font-size="16" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">$</text>
+  <rect x="44" y="358" width="10" height="20" fill="#79c0ff" class="cursor"/>
 </svg>
