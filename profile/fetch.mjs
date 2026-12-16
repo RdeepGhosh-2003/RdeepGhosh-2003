@@ -330,6 +330,22 @@ async function main() {
 
   await fs.writeFile(OUT_PATH, JSON.stringify(data, null, 2));
   console.log(`Saved ${OUT_PATH} (source=${data.source}, total=${data.totalContributions}, longestStreak=${data.longestStreak}d).`);
+
+  // Keep profile/avatar.jpg synced with current GitHub profile picture
+  try {
+    const avatarRes = await fetch(`https://github.com/${config.username}.png?size=460&t=${Date.now()}`, {
+      headers: { "User-Agent": "profile-cards-generator" }
+    });
+    if (avatarRes.ok) {
+      const buf = Buffer.from(await avatarRes.arrayBuffer());
+      if (buf.length > 2000) {
+        await fs.writeFile(path.join(ROOT, "profile", "avatar.jpg"), buf);
+        console.log(`Synced profile/avatar.jpg (${buf.length} bytes).`);
+      }
+    }
+  } catch (err) {
+    console.warn(`Avatar sync skipped (${err.message}).`);
+  }
 }
 
 main().catch((err) => {
