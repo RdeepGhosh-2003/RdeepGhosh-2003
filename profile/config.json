@@ -7,7 +7,7 @@
   "palette": "ocean",
   "customAccent": "",
   "paletteOptions": ["ocean", "crimson", "emerald", "violet", "amber"],
-  "pixelRes": 80,
+  "pixelRes": 100,
   "pixelMode": "color",
   "terminal": {
     "role": "Data Analyst & Automation Builder",
