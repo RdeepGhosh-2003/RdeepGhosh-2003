@@ -77,7 +77,7 @@
   </picture>
 </p>
 
-<p align="center"><a href="https://github.com/RdeepGhosh-2003/INVENTORY-ANALYSIS"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/latest-shipped-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./profile/cards/latest-shipped-light.svg" /><img width="100%" alt="Latest shipped repository" src="./profile/cards/latest-shipped-dark.svg" /></picture></a></p>
+<p align="center"><a href="https://github.com/RdeepGhosh-2003/LinkedIn-Auto-Connection-Req.-and-Messages"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/latest-shipped-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./profile/cards/latest-shipped-light.svg" /><img width="100%" alt="Latest shipped repository" src="./profile/cards/latest-shipped-dark.svg" /></picture></a></p>
 
 <p align="center">
   <picture>
